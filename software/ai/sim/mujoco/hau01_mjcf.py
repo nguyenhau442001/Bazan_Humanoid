@@ -4,8 +4,8 @@ file is the single source of the dimensions, the mass budget and the assumed act
 from it.
 
 Dimensions: segment heights of a 1.74 m adult (Drillis and Contini ratios), shoulders widened for the A3 look.
-Shell: the A3 look (white, navy, orange accents, LED visor) as visual-only geoms; mass and contact stay on the
-simple geoms, hidden in group 3.
+Shell: the A2 look (rounded white shell, navy joints, orange shoulders and knees, LED visor with a smile) as
+visual-only geoms; mass and contact stay on the simple geoms, hidden in group 3.
 Actuators: never bought, taken from the RobStride datasheets (rated / peak torque, mass):
     RS04  40 / 120 Nm, 1.42 kg    hip roll, hip pitch, knee, waist yaw
     RS03  20 /  60 Nm, 0.88 kg    hip yaw, ankle roll, shoulder pitch and roll
@@ -59,50 +59,45 @@ def g(kind, size, pos, mat, **kw):
 
 
 def shell(body, s):
-    """The A3 shell: visual geoms only (no mass, no contact), per link; s = +1 left, -1 right."""
-    o = f"{0.02 * s:.3f}"
+    """The A2 shell: visual geoms only (no mass, no contact), per link; s = +1 left, -1 right."""
+    smile = [(0.122, -0.03, 0.072), (0.127, -0.012, 0.064), (0.127, 0.012, 0.064), (0.122, 0.03, 0.072)]
     shapes = {
-        "pelvis": [g("ellipsoid", "0.11 0.165 0.08", "0 0 0.03", "white"),
-                   g("box", "0.005 0.03 0.025", "0.112 0 0.02", "orange")],
-        "torso_link": [g("ellipsoid", "0.10 0.14 0.04", "0 0 0.01", "navy"),
-                       g("box", "0.08 0.12 0.09", "0 0 0.11", "navy"),
-                       *[g("box", "0.012 0.048 0.022", f"0.085 {y} {z}", "white")
-                         for z in (0.055, 0.11, 0.165) for y in (-0.055, 0.055)],
-                       g("ellipsoid", "0.12 0.17 0.10", "0 0 0.22", "white"),
-                       g("ellipsoid", "0.13 0.235 0.13", "0 0 0.335", "white"),
-                       g("ellipsoid", "0.03 0.1 0.05", "0.1 0.09 0.35", "pearl", euler="0 0 -14"),
-                       g("ellipsoid", "0.03 0.1 0.05", "0.1 -0.09 0.35", "pearl", euler="0 0 14"),
-                       g("box", "0.006 0.05 0.03", "0.128 0 0.245", "grey"),
-                       g("box", "0.004 0.042 0.022", "0.133 0 0.245", "visor"),
-                       g("box", "0.002 0.032 0.003", "0.137 0 0.245", "cyan"),
-                       g("box", "0.004 0.028 0.018", "0.118 0.15 0.37", "red", euler="0 -20 0"),
-                       g("sphere", "0.007", "0.123 0.15 0.37", "yellow")],
-        "neck_link": [g("cylinder", "0.055 0.04", "0 0 -0.01", "navy")],
-        "head_link": [g("ellipsoid", "0.125 0.125 0.115", "0 0 0.11", "white"),
-                      g("ellipsoid", "0.07 0.108 0.065", "0.065 0 0.105", "visor"),
-                      g("capsule", "0.011", None, "cyan", fromto="0.128 0.028 0.115 0.124 0.072 0.12"),
-                      g("capsule", "0.011", None, "cyan", fromto="0.128 -0.028 0.115 0.124 -0.072 0.12"),
-                      g("box", "0.025 0.05 0.014", "0.09 0 0.04", "navy"),
-                      g("cylinder", "0.035 0.018", "0 0.12 0.1", "navy", euler="90 0 0"),
-                      g("cylinder", "0.035 0.018", "0 -0.12 0.1", "navy", euler="90 0 0"),
-                      g("box", "0.006 0.004 0.018", "0 0.139 0.1", "cyan"),
-                      g("box", "0.006 0.004 0.018", "0 -0.139 0.1", "cyan")],
-        "hip_roll_link": [g("ellipsoid", "0.075 0.065 0.06", "0 0 -0.02", "navy")],
-        "thigh_link": [g("ellipsoid", "0.088 0.085 0.21", "0 0 -0.2", "white"),
-                       g("ellipsoid", "0.07 0.068 0.08", "0 0 -0.34", "white")],
-        "shank_link": [g("box", "0.05 0.058 0.05", "0 0 0", "navy"),
-                       g("box", "0.016 0.042 0.034", "0.055 0 0.004", "orange"),
-                       g("ellipsoid", "0.072 0.07 0.19", "0 0 -0.2", "white"),
-                       g("cylinder", "0.045 0.02", "0 0 -0.36", "navy")],
-        "foot_link": [g("ellipsoid", "0.14 0.068 0.048", "0.035 0 -0.03", "white"),
-                      g("box", "0.135 0.06 0.012", "0.03 0 -0.063", "navy")],
-        "shoulder_pitch_link": [g("ellipsoid", "0.1 0.1 0.085", f"0 {o} 0.0", "orange"),
-                                g("ellipsoid", "0.096 0.096 0.08", f"0 {0.03 * s:.3f} 0.018", "white")],
-        "upper_arm_link": [g("ellipsoid", "0.058 0.058 0.13", "0 0 -0.17", "white")],
-        "forearm_link": [g("sphere", "0.048", "0 0 0", "navy"),
-                         g("ellipsoid", "0.055 0.055 0.11", "0 0 -0.12", "white"),
-                         g("cylinder", "0.04 0.018", "0 0 -0.245", "navy"),
-                         g("ellipsoid", "0.045 0.05 0.075", "0 0 -0.32", "white")],
+        "pelvis": [g("ellipsoid", "0.105 0.155 0.08", "0 0 0.03", "white")],
+        "torso_link": [g("ellipsoid", "0.1 0.13 0.035", "0 0 0.015", "navy"),
+                       g("ellipsoid", "0.108 0.14 0.14", "0 0 0.16", "white"),
+                       g("ellipsoid", "0.13 0.205 0.15", "0 0 0.3", "white"),
+                       g("box", "0.006 0.052 0.032", "0.122 0 0.26", "grey", euler="0 -12 0"),
+                       g("box", "0.004 0.043 0.023", "0.127 0 0.26", "visor", euler="0 -12 0"),
+                       g("box", "0.002 0.032 0.003", "0.131 0 0.26", "cyan", euler="0 -12 0"),
+                       g("box", "0.004 0.026 0.017", "0.098 0.12 0.37", "red", euler="0 -35 0"),
+                       g("sphere", "0.007", "0.103 0.12 0.37", "yellow")],
+        "neck_link": [g("cylinder", "0.05 0.04", "0 0 -0.01", "navy")],
+        "head_link": [g("ellipsoid", "0.125 0.13 0.122", "0 0 0.105", "white"),
+                      g("ellipsoid", "0.072 0.112 0.072", "0.062 0 0.105", "visor"),
+                      *[g("ellipsoid", "0.01 0.026 0.031", f"0.126 {y} 0.118", "cyan") for y in (0.045, -0.045)],
+                      *[g("ellipsoid", "0.006 0.011 0.014", f"0.133 {y} 0.114", "visor") for y in (0.045, -0.045)],
+                      *[g("capsule", "0.006", None, "cyan", fromto=" ".join(map(str, a + b)))
+                        for a, b in zip(smile, smile[1:])],
+                      g("ellipsoid", "0.03 0.016 0.045", "0 0.128 0.1", "navy"),
+                      g("ellipsoid", "0.03 0.016 0.045", "0 -0.128 0.1", "navy"),
+                      g("box", "0.006 0.004 0.02", "0 0.144 0.1", "cyan"),
+                      g("box", "0.006 0.004 0.02", "0 -0.144 0.1", "cyan")],
+        "hip_roll_link": [g("ellipsoid", "0.07 0.06 0.055", "0 0 -0.02", "navy")],
+        "thigh_link": [g("ellipsoid", "0.085 0.082 0.2", "0 0 -0.19", "white"),
+                       g("ellipsoid", "0.066 0.064 0.09", "0 0 -0.33", "white")],
+        "shank_link": [g("ellipsoid", "0.05 0.055 0.05", "0 0 0", "navy"),
+                       g("ellipsoid", "0.016 0.036 0.03", "0.052 0 0.004", "orange"),
+                       g("ellipsoid", "0.068 0.066 0.19", "0 0 -0.2", "white"),
+                       g("cylinder", "0.042 0.02", "0 0 -0.36", "navy")],
+        "foot_link": [g("ellipsoid", "0.14 0.066 0.048", "0.035 0 -0.03", "white"),
+                      g("box", "0.135 0.058 0.012", "0.03 0 -0.063", "navy")],
+        "shoulder_pitch_link": [g("ellipsoid", "0.088 0.088 0.078", f"0 {0.015 * s:.3f} 0", "orange"),
+                                g("ellipsoid", "0.082 0.082 0.072", f"0 {0.025 * s:.3f} 0.016", "white")],
+        "upper_arm_link": [g("ellipsoid", "0.054 0.054 0.13", "0 0 -0.17", "white")],
+        "forearm_link": [g("sphere", "0.044", "0 0 0", "navy"),
+                         g("ellipsoid", "0.05 0.05 0.11", "0 0 -0.12", "white"),
+                         g("cylinder", "0.036 0.016", "0 0 -0.245", "navy"),
+                         g("ellipsoid", "0.042 0.046 0.07", "0 0 -0.315", "white")],
     }
     return "".join(shapes.get(body, []))
 
