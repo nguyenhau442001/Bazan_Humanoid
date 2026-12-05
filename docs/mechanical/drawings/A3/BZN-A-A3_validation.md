@@ -23,10 +23,10 @@ Sinh bởi `hardware/mechanical/drawings_parts.py A3`. Lỗi: **0**.
 | bảng = mọi lỗ của chi tiết trong CAD | đạt | 8 |
 | thẳng hàng đứng/bằng (cùng X giấy cho cùng điểm) | đạt | 0.0e+00 |
 | thẳng hàng đứng/cạnh (cùng Y giấy cho cùng điểm) | đạt | 0.0e+00 |
-| góc thứ nhất: hình bằng nằm dưới, hình cạnh nằm phải hình đứng, không chạm nhau | đạt | bằng y1 168 < đứng y0 210; cạnh x0 126 > đứng x1 74 |
+| góc thứ nhất: hình bằng nằm dưới, hình cạnh nằm phải hình đứng, không chạm nhau | đạt | bằng y1 168 < đứng y0 210; cạnh x0 135 > đứng x1 74 |
 | tờ 1 hình front: trong khung, không chạm khung tên | đạt | [60, 210, 74, 255] |
 | tờ 1 hình top: trong khung, không chạm khung tên | đạt | [60, 153, 74, 168] |
-| tờ 1 hình left: trong khung, không chạm khung tên | đạt | [126, 210, 141, 255] |
+| tờ 1 hình left: trong khung, không chạm khung tên | đạt | [135, 210, 149, 255] |
 | tờ 1 hình iso: trong khung, không chạm khung tên | đạt | [348, 70, 364, 107] |
 | tỉ lệ tờ 1 hình front là tỉ lệ ISO 5455 | đạt | 1:2 |
 | tỉ lệ tờ 1 hình top là tỉ lệ ISO 5455 | đạt | 1:2 |

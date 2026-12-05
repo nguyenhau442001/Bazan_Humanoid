@@ -261,7 +261,7 @@ def draw_part(code, P, rev="P1"):
     fx = 30 + 30 + K * size[1] / 2
     fy = 287 - 32 - K * size[2] / 2
     ty = fy - K * size[2] / 2 - 42 - K * size[0] / 2
-    lx = fx + K * size[1] / 2 + 52 + K * size[0] / 2
+    lx = fx + max(K * size[1] / 2 + 52 + K * size[0] / 2, 75.0)   # narrow parts: room for the two view captions
     fc, tc, lc = project(c3, "front"), project(c3, "top"), project(c3, "left")
     s1.place("front", "front", fx, fy, fc[0], fc[1], K)
     s1.place("top", "top", fx, ty, fc[0], tc[1], K)

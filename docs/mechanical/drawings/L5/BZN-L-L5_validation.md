@@ -25,10 +25,10 @@ Sinh bởi `hardware/mechanical/drawings_parts.py L5`. Lỗi: **0**.
 | bảng = mọi lỗ của chi tiết trong CAD | đạt | 12 |
 | thẳng hàng đứng/bằng (cùng X giấy cho cùng điểm) | đạt | 0.0e+00 |
 | thẳng hàng đứng/cạnh (cùng Y giấy cho cùng điểm) | đạt | 0.0e+00 |
-| góc thứ nhất: hình bằng nằm dưới, hình cạnh nằm phải hình đứng, không chạm nhau | đạt | bằng y1 139 < đứng y0 181; cạnh x0 141 > đứng x1 89 |
+| góc thứ nhất: hình bằng nằm dưới, hình cạnh nằm phải hình đứng, không chạm nhau | đạt | bằng y1 139 < đứng y0 181; cạnh x0 142 > đứng x1 89 |
 | tờ 1 hình front: trong khung, không chạm khung tên | đạt | [60, 181, 89, 255] |
 | tờ 1 hình top: trong khung, không chạm khung tên | đạt | [60, 123, 89, 139] |
-| tờ 1 hình left: trong khung, không chạm khung tên | đạt | [141, 181, 157, 255] |
+| tờ 1 hình left: trong khung, không chạm khung tên | đạt | [142, 181, 157, 255] |
 | tờ 1 hình iso: trong khung, không chạm khung tên | đạt | [339, 70, 371, 142] |
 | tỉ lệ tờ 1 hình front là tỉ lệ ISO 5455 | đạt | 1:2 |
 | tỉ lệ tờ 1 hình top là tỉ lệ ISO 5455 | đạt | 1:2 |

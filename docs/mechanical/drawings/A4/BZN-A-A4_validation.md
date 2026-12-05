@@ -1,6 +1,6 @@
 # BZN-A-A4 · kiểm tra bản vẽ tự động
 
-Sinh bởi `hardware/mechanical/drawings_parts.py A4`. Lỗi: **1**.
+Sinh bởi `hardware/mechanical/drawings_parts.py A4`. Lỗi: **0**.
 
 | Kiểm tra | Kết quả | Chi tiết |
 | --- | --- | --- |
@@ -17,16 +17,16 @@ Sinh bởi `hardware/mechanical/drawings_parts.py A4`. Lỗi: **1**.
 | bảng = mọi lỗ của chi tiết trong CAD | đạt | 4 |
 | thẳng hàng đứng/bằng (cùng X giấy cho cùng điểm) | đạt | 0.0e+00 |
 | thẳng hàng đứng/cạnh (cùng Y giấy cho cùng điểm) | đạt | 0.0e+00 |
-| góc thứ nhất: hình bằng nằm dưới, hình cạnh nằm phải hình đứng, không chạm nhau | đạt | bằng y1 164 < đứng y0 206; cạnh x0 117 > đứng x1 65 |
+| góc thứ nhất: hình bằng nằm dưới, hình cạnh nằm phải hình đứng, không chạm nhau | đạt | bằng y1 164 < đứng y0 206; cạnh x0 132 > đứng x1 65 |
 | tờ 1 hình front: trong khung, không chạm khung tên | đạt | [60, 206, 65, 255] |
 | tờ 1 hình top: trong khung, không chạm khung tên | đạt | [60, 152, 65, 164] |
-| tờ 1 hình left: trong khung, không chạm khung tên | đạt | [117, 206, 129, 255] |
+| tờ 1 hình left: trong khung, không chạm khung tên | đạt | [132, 206, 144, 255] |
 | tờ 1 hình iso: trong khung, không chạm khung tên | đạt | [350, 68, 360, 110] |
 | tỉ lệ tờ 1 hình front là tỉ lệ ISO 5455 | đạt | 1:2 |
 | tỉ lệ tờ 1 hình top là tỉ lệ ISO 5455 | đạt | 1:2 |
 | tỉ lệ tờ 1 hình left là tỉ lệ ISO 5455 | đạt | 1:2 |
 | tờ 1: chữ nằm trong khung | đạt | ok |
-| tờ 1: chữ không chồng nhau | **LỖI** | 'Hình chiếu đứng (nhìn từ +X)' × 'Hình chiếu cạnh (nhìn từ −Y)' |
+| tờ 1: chữ không chồng nhau | đạt | ok |
 | tờ 2 hình A: trong khung, không chạm khung tên | đạt | [55, 210, 60, 259] |
 | tờ 2 hình B: trong khung, không chạm khung tên | đạt | [110, 210, 122, 259] |
 | tỉ lệ tờ 2 hình A là tỉ lệ ISO 5455 | đạt | 1:2 |

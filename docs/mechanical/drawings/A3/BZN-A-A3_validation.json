@@ -97,7 +97,7 @@
  {
   "check": "góc thứ nhất: hình bằng nằm dưới, hình cạnh nằm phải hình đứng, không chạm nhau",
   "ok": true,
-  "detail": "bằng y1 168 < đứng y0 210; cạnh x0 126 > đứng x1 74"
+  "detail": "bằng y1 168 < đứng y0 210; cạnh x0 135 > đứng x1 74"
  },
  {
   "check": "tờ 1 hình front: trong khung, không chạm khung tên",
@@ -112,7 +112,7 @@
  {
   "check": "tờ 1 hình left: trong khung, không chạm khung tên",
   "ok": true,
-  "detail": "[126, 210, 141, 255]"
+  "detail": "[135, 210, 149, 255]"
  },
  {
   "check": "tờ 1 hình iso: trong khung, không chạm khung tên",
