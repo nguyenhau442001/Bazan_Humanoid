@@ -60,6 +60,12 @@ install(TARGETS
   DESTINATION lib/${PROJECT_NAME}
 )
 
+# numpy-only retarget, imported by the imitation node from the same folder
+install(FILES
+  scripts/pose_retarget.py
+  DESTINATION lib/${PROJECT_NAME}
+)
+
 install(DIRECTORY include/
   DESTINATION include
 )
@@ -67,6 +73,11 @@ install(DIRECTORY include/
 install(DIRECTORY launch
   DESTINATION share/${PROJECT_NAME}
 )
+
+if(BUILD_TESTING)
+  find_package(ament_cmake_pytest REQUIRED)
+  ament_add_pytest_test(test_pose_retarget test/test_pose_retarget.py TIMEOUT 60)
+endif()
 
 ament_export_include_directories(include)
 ament_export_dependencies(
