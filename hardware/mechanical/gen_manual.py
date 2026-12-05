@@ -501,17 +501,18 @@ def write(body, leg, steps, holes_by, tot, cb, cl, shell_screws, S, floor, top):
     a("")
     a("| Đại lượng | Giá trị |")
     a("| --- | --- |")
+    elb = body.joints["elbow"]
     rows = [("Chiều cao (sàn → đỉnh giá camera, chưa vỏ)", f"{top + H:.1f}"),
             ("Điểm hông H trên sàn", f"{H:.2f}"),
             ("Mặt dưới tấm hông P0 (= đỉnh đế gắn chân) trên H", f"{B.Z0:.2f}"),
             ("Mặt trên P0 / tầng 1 / tầng 2 trên H", f"{B.Z0T:.2f} / {B.Z1T:.2f} / {B.Z2T:.2f}"),
             ("Tầng (cả 3 tầng) x × y",
              f"{B.DX[1] - B.DX[0]:.0f} × {B.DY[1] - B.DY[0]:.0f} (x {B.DX[0]:+.0f}…{B.DX[1]:+.0f})"),
-            ("Trụ đứng: lưới 4 trụ", "x −44 / +35, y ±49"),
+            ("Trụ đứng: lưới 4 trụ", f"x {B.SO_XY[0][0]:+.0f} / {B.SO_XY[2][0]:+.0f}, y ±{B.SO_XY[0][1]:.0f}"),
             ("Trục vai (pitch) trên H", f"{B.SH_Z:.2f} (y ±{B.SH_CT_Y:.1f} = mặt đầu servo)"),
             ("Trục roll vai / khuỷu trên H", f"{B.ROLL_Z:.2f} / {B.ELB_Z:.2f}"),
             ("Trục cổ (yaw) x / trục gật đầu trên H", f"{B.NECK_X:+.1f} / {B.HEAD_Z:.2f}"),
-            ("Bề rộng qua 2 khuỷu (ngoài ổ servo)", f"{2 * (B.ELB_CT_Y + 26.5):.1f}"),
+            ("Bề rộng qua 2 khuỷu (ngoài tấm idler)", f"{2 * max(p[1] for p in elb.a_range(elb.IP)):.1f}"),
             ("Chân: L1, L2, khoảng cách 2 chân", f"{LEG.L1:.0f}, {LEG.L2:.0f}, y ±{LEG.HIP_Y:.0f}")]
     for k, v in rows:
         a(f"| {k} | {v} |")

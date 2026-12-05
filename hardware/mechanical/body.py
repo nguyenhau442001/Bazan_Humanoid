@@ -57,7 +57,6 @@ ARM_OUT = 6.0                               # arm moved out so it clears the tor
 ROLL_Y = SH_CT_Y + J.HP[1] + 8.3 + ARM_OUT  # roll pocket outboard of the shoulder horn plate
 ROLL_Z = SH_Z - 14.0                        # low enough to leave the shoulder horn screw reachable
 ROLL_CT_X = 9.5
-ELB_CT_Y = 69.7 + ARM_OUT                   # forearm plate inner face at y = ELB_CT_Y - 11.2 = 64.5
 UPPER_ARM_EXT = 20.0                        # longer, slimmer arms; at rest the arm hangs at the roll lower limit
 FOREARM_EXT = 15.0                          # (robot.REST_ROLL) to clear the hip
 ELB_Z = ROLL_Z - 35.5 - UPPER_ARM_EXT       # elbow pocket clears the roll pocket at any roll angle
@@ -93,7 +92,9 @@ class Body:
                                        Y, NX, False),
             "shoulder_roll": ct_joint("shoulder_roll", "shoulder_link", "upper_arm", (ROLL_CT_X, ROLL_Y, ROLL_Z),
                                       X, NZ, False),
-            "elbow": ct_joint("elbow", "upper_arm", "forearm", (0.0, ELB_CT_Y, ELB_Z), NY, NZ, False),
+            # coaxial elbow: the servo rides in the forearm (body down), the upper arm is a U on its horn and idler,
+            # centred on the roll axis so the forearm hangs straight under the upper arm
+            "elbow": J.Joint("elbow", "forearm", "upper_arm", (0.0, ROLL_Y, ELB_Z), NY, NZ, gap=J.LEG_GAP),
             "neck_yaw": ct_joint("neck_yaw", "neck_mount", "neck_link", (NECK_X, 0.0, NECK_CT_Z), Z, NX, False),
             "head_pitch": J.Joint("head_pitch", "neck_link", "head_frame", (NECK_X, 0.0, HEAD_Z), Y, NX, idler=True,
                                   idler_part="head_idler"),
@@ -378,22 +379,28 @@ class Body:
         web = bx((-12.0, 2.7), (y0, ROLL_Y - 8.3), (ROLL_Z + 2.0, SH_Z - 4.0))
         return fuse(jp.horn_disc(), jr.holder_add(), web)
 
+    UARM_BRIDGE = 27.0      # U bridge underside above the elbow axis: clears the forearm's servo pocket at -130 deg
+    UARM_W = 7.0            # half width of the U's side plates (along x)
+
     def _upper_arm(self):
         jr, je = self.joints["shoulder_roll"], self.joints["elbow"]
         hp = sorted(p[0] for p in jr.a_range(J.HP))
-        bar = bx((hp[0], hp[1]), (ROLL_Y - 3.5, ROLL_Y + 10.0), (ELB_Z - 18.0, ROLL_Z))
-        web = bx((8.3 - 0.01, hp[0] + 0.01), (ROLL_Y - 3.5, ROLL_Y + 10.0), (ELB_Z - 18.0, ELB_Z + 7.0))
-        return fuse(jr.horn_disc(), je.holder_add(), bar, web)
+        yh = sorted(p[1] for p in je.a_range(J.HP))
+        yi = sorted(p[1] for p in je.a_range(je.IP))
+        z0, w = ELB_Z + self.UARM_BRIDGE, self.UARM_W
+        sides = [bx((-w, w), y, (ELB_Z, z0 + 4.0)) for y in (yh, yi)]
+        bridge = bx((-w, hp[1]), (min(yh[0], yi[0]), max(yh[1], yi[1])), (z0, z0 + 4.0))
+        bar = bx((hp[0], hp[1]), (ROLL_Y - 3.5, ROLL_Y + 10.0), (z0, ROLL_Z))
+        return fuse(jr.horn_disc(), je.horn_disc(), je.idler_disc(), *sides, bridge, bar)
 
     def _forearm(self):
         je = self.joints["elbow"]
-        y = sorted(p[1] for p in je.a_range(J.HP))
         hz = ELB_Z - FOREARM_EXT                  # hand height reference
-        bar = bx((-6.0, 6.0), (y[0], y[1]), (hz - 42.0, ELB_Z))
+        bar = bx((-6.0, 6.0), (ROLL_Y - 5.0, ROLL_Y + 5.0), (hz - 42.0, ELB_Z - 15.0))
         mitten = cq.Workplane().box(18.0, 10.0, 30.0).edges().fillet(3.0).val() \
-            .moved(cq.Location(cq.Vector(0.0, y[0] + 3.5, hz - 55.0)))
-        thumb = cyl(3.5, (9.0, y[0] + 3.5, hz - 50.0), (12.0, y[0] + 3.5, hz - 50.0))
-        return fuse(je.horn_disc(), bar, mitten, thumb)
+            .moved(cq.Location(cq.Vector(0.0, ROLL_Y, hz - 55.0)))
+        thumb = cyl(3.5, (9.0, ROLL_Y, hz - 50.0), (12.0, ROLL_Y, hz - 50.0))
+        return fuse(je.holder_add(), bar, mitten, thumb)
 
     # ------------------------------------------------------------------ neck and head
     def _neck_mount(self):
