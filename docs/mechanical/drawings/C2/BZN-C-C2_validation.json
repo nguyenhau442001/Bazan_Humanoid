@@ -10,9 +10,9 @@
   "detail": "95.500"
  },
  {
-  "check": "tờ 1 [left] 50 = giá trị trên CAD",
+  "check": "tờ 1 [left] 45 = giá trị trên CAD",
   "ok": true,
-  "detail": "50.000"
+  "detail": "45.000"
  },
  {
   "check": "tờ 1 [top] 102 = giá trị trên CAD",
@@ -25,14 +25,14 @@
   "detail": "7.200"
  },
  {
-  "check": "tờ 1 [top] 14 = giá trị trên CAD",
+  "check": "tờ 1 [top] 5.5 = giá trị trên CAD",
   "ok": true,
-  "detail": "14.000"
+  "detail": "5.500"
  },
  {
-  "check": "tờ 1 [top] 8.2 = giá trị trên CAD",
+  "check": "tờ 1 [top] 7.7 = giá trị trên CAD",
   "ok": true,
-  "detail": "8.200"
+  "detail": "7.700"
  },
  {
   "check": "tờ 1 [top] 96 = giá trị trên CAD",
@@ -45,14 +45,14 @@
   "detail": "10.200"
  },
  {
-  "check": "tờ 1 [top] 16 = giá trị trên CAD",
+  "check": "tờ 1 [top] 7.5 = giá trị trên CAD",
   "ok": true,
-  "detail": "16.000"
+  "detail": "7.500"
  },
  {
   "check": "kích thước bao = hộp bao chính xác của khối đặc",
   "ok": true,
-  "detail": "CAD [ 50.  116.4  95.5], ghi [50.0, 95.5, 116.4]"
+  "detail": "CAD [ 45.  116.4  95.5], ghi [45.0, 95.5, 116.4]"
  },
  {
   "check": "mỗi đặc tính trong bảng là một lỗ có thật trên khối đặc",
@@ -92,17 +92,17 @@
  {
   "check": "tờ 1 hình top: trong khung, không chạm khung tên",
   "ok": true,
-  "detail": "[60, 140, 118, 165]"
+  "detail": "[60, 143, 118, 165]"
  },
  {
   "check": "tờ 1 hình left: trong khung, không chạm khung tên",
   "ok": true,
-  "detail": "[170, 207, 195, 255]"
+  "detail": "[170, 207, 193, 255]"
  },
  {
   "check": "tờ 1 hình iso: trong khung, không chạm khung tên",
   "ok": true,
-  "detail": "[328, 66, 384, 137]"
+  "detail": "[329, 66, 384, 136]"
  },
  {
   "check": "tỉ lệ tờ 1 hình front là tỉ lệ ISO 5455",
@@ -137,7 +137,7 @@
  {
   "check": "tờ 2 hình B: trong khung, không chạm khung tên",
   "ok": true,
-  "detail": "[163, 211, 188, 259]"
+  "detail": "[163, 211, 186, 259]"
  },
  {
   "check": "tỉ lệ tờ 2 hình A là tỉ lệ ISO 5455",

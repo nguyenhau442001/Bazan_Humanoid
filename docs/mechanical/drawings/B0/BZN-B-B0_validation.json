@@ -7,7 +7,7 @@
  {
   "check": "tờ 1 hình left: trong khung, không chạm khung tên",
   "ok": true,
-  "detail": "[165, 207, 209, 257]"
+  "detail": "[167, 207, 207, 257]"
  },
  {
   "check": "tỉ lệ tờ 1 hình front là tỉ lệ ISO 5455",
@@ -32,7 +32,7 @@
  {
   "check": "tờ 2 hình xiso: trong khung, không chạm khung tên",
   "ok": true,
-  "detail": "[119, 110, 194, 205]"
+  "detail": "[119, 108, 191, 201]"
  },
  {
   "check": "tờ 2: chữ nằm trong khung",

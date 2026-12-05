@@ -13,10 +13,10 @@
     <light pos="0.3 -0.3 1" dir="-0.276172 0.276172 -0.920575" diffuse="0.8 0.8 0.8"/>
     <light pos="-0.4 0.4 0.8" dir="0.348155 -0.348155 -0.870388" diffuse="0.4 0.4 0.4"/>
     <body name="base_link">
-      <inertial pos="-0.00298 0.00044 0.12897" quat="0.999663 -0.00407456 0.0213683 0.0141506" mass="0.46503" diaginertia="0.0011234 0.000890621 0.00056681"/>
+      <inertial pos="-0.00175 -0.00052 0.13027" quat="0.999884 0.00973076 0.00204172 -0.0115288" mass="0.45698" diaginertia="0.00112393 0.00089867 0.000533672"/>
       <joint name="floating_base" type="free"/>
-      <geom size="0.0445 0.0688 0.07905" pos="-0.0045 0 0.13383" type="box" contype="0" conaffinity="0" group="1" rgba="0.88 0.88 0.86 1" density="0"/>
-      <geom size="0.0445 0.0688 0.07905" pos="-0.0045 0 0.13383" type="box" conaffinity="2" rgba="0.88 0.88 0.86 1"/>
+      <geom size="0.04 0.0688 0.07905" pos="0 0 0.13383" type="box" contype="0" conaffinity="0" group="1" rgba="0.88 0.88 0.86 1" density="0"/>
+      <geom size="0.04 0.0688 0.07905" pos="0 0 0.13383" type="box" conaffinity="2" rgba="0.88 0.88 0.86 1"/>
       <body name="l_hip_yaw_link" pos="0 0.03295 0.0284">
         <inertial pos="0.0052 0 0.01978" quat="0.458587 0.538236 0.538236 0.458587" mass="0.01875" diaginertia="9.9564e-06 9.39587e-06 3.85283e-06"/>
         <joint name="l_hip_yaw" range="-0.7854 0.7854" actuatorfrcrange="-0.216 0.216" armature="2e-05" damping="0.02"/>

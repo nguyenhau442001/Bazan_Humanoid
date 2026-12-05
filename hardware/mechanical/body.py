@@ -38,9 +38,11 @@ Z1 = Z0T + SO_A
 Z1T = Z1 + TD
 Z2 = Z1T + SO_B
 Z2T = Z2 + TD
-DX = (-49.0, 40.0)     # deck outline, all three decks
+DX = (-40.0, 40.0)     # deck outline, all three decks (89 -> 80 deep: slimmer belly, UBEC and buck stand upright)
 DY = (-54.0, 54.0)
-SO_XY = [(-44.0, 49.0), (-44.0, -49.0), (35.0, 49.0), (35.0, -49.0)]
+SO_XY = [(-36.0, 49.0), (-36.0, -49.0), (36.0, 49.0), (36.0, -49.0)]     # outside the PCA sleds (|x| <= 32)
+PELVIS_SHELL_INSERTS = [(26.0, 48.0), (26.0, -48.0), (-30.0, 48.0), (-30.0, -48.0), (-37.5, 12.0), (-37.5, -12.0)]
+DECK2_SHELL_INSERTS = [(26.0, 51.0), (26.0, -51.0), (-32.0, 51.0), (-32.0, -51.0), (-37.5, 25.0), (-37.5, -25.0)]
 SLED_T = 4.0           # sled plate
 BOSS_H = 5.0           # board boss above the sled
 FLANGE_T = 3.0         # flange of the shoulder and neck mounts
@@ -147,8 +149,8 @@ class Body:
         return sorted(out, key=lambda h: (h.part, h.id))
 
     # ------------------------------------------------------------------ deck 0: the pelvis plate
-    BATT_C = (-4.5, 0.0)
-    PCA_C = (-3.5, 36.5)
+    BATT_C = (0.0, 0.0)
+    PCA_C = (0.0, 36.5)
     HIP_SCREWS = [(x, s * (HIP_Y + d)) for s in (1, -1) for x in (-20.0, 10.0) for d in (-10.0, 10.0)]
 
     def _pelvis(self):
@@ -159,7 +161,7 @@ class Body:
         walls = [bx((bx0 - 2.0, bx0), (-12.0, 12.0), (Z0T, Z0T + 8.0)),
                  bx((bx1, bx1 + 2.0), (-12.0, 12.0), (Z0T, Z0T + 8.0))]
         for sy in (1, -1):
-            for x0, x1 in ((-30.0, -24.0), (16.0, 22.0)):
+            for x0, x1 in ((-25.5, -19.5), (20.5, 26.5)):
                 walls.append(bx((x0, x1), (16.0, 18.0) if sy > 0 else (-18.0, -16.0), (Z0T, Z0T + 8.0)))
         s = fuse(s, *walls)
         # standoffs: M3 insert through the plate, flush with the top
@@ -175,8 +177,8 @@ class Body:
                        (x, y, Z0T), 2.3, 0)
         # leg cable slots and battery strap slots
         for sy in (1, -1):
-            s = s.cut(bx((-41.0, -36.0), (22.0, 36.0) if sy > 0 else (-36.0, -22.0), (Z0 - 1, Z0T + 1)))
-            s = s.cut(bx((-14.5, 6.5), (18.5, 21.5) if sy > 0 else (-21.5, -18.5), (Z0 - 1, Z0T + 1)))
+            s = s.cut(bx((-38.5, -34.0), (22.0, 36.0) if sy > 0 else (-36.0, -22.0), (Z0 - 1, Z0T + 1)))
+            s = s.cut(bx((-10.5, 10.5), (18.5, 21.5) if sy > 0 else (-21.5, -18.5), (Z0 - 1, Z0T + 1)))
         # PCA9685 bays (SL-40, holes on the line |y| = 30 to stay clear of the leg screws)
         for side, sy in (("L", 1), ("R", -1)):
             for k, dx in enumerate((-20.0, 20.0)):
@@ -186,8 +188,7 @@ class Body:
                            (x, y, Z0T), 3.2, 0)
             self.bays[f"PCA_{side}"] = ("pelvis_plate", (self.PCA_C[0], sy * self.PCA_C[1]), "x", 40, "sled_pca")
         # shell bottom ring: inserts pressed from below
-        for i, (x, y) in enumerate([(26.0, 48.0), (26.0, -48.0), (-30.0, 48.0), (-30.0, -48.0), (-46.0, 25.0),
-                                    (-46.0, -25.0)]):
+        for i, (x, y) in enumerate(PELVIS_SHELL_INSERTS):
             s = s.cut(cyl(1.6, (x, y, Z0 - 0.01), (x, y, Z0 + 4.0)))
             self._hole(p, f"shell{i + 1}", "ins_m2", "INS-M2 from below, shell bottom ring (M2x6)", (x, y, Z0), 3.2,
                        4.0, (0, 0, 1))
@@ -196,14 +197,15 @@ class Body:
     # ------------------------------------------------------------------ decks 1 and 2
     DECK1_BAYS = {  # name: (centre, long axis, pitch, offset across, sled)
         "PERF": ((13.0, 0.0), "y", 40, -22.0, "sled_perf"),
-        "UBEC": ((-28.0, 12.5), "y", 40, 0.0, "sled_ubec"),      # 8 A UBEC is 62 long: buck moved back
-        "BUCK": ((-27.0, -31.5), "x", 20, 0.0, "sled_buck"),
-        "INA_L": ((8.0, 45.5), "x", 20, 0.0, "sled_ina"),
-        "INA_R": ((8.0, -45.5), "x", 20, 0.0, "sled_ina"),
+        "UBEC": ((-31.0, -12.0), "y", 40, 0.0, "sled_ubec"),     # upright along the back edge: 12 deep, not 29
+        "BUCK": ((-31.0, 32.5), "y", 16, 0.0, "sled_buck"),      # upright, beside the UBEC
     }
     # Radxa Zero 3W (eMMC, no microSD card): USB-C and micro HDMI face +x (front, 30 free), header on the back
     # long edge; the CSI FPC end (+y) gets 2.5 to the shoulder mount for the ribbon's upward fold
-    DECK2_BAYS = {"RADXA": ((24.5, -1.0), "y", 40, -12.5, "sled_radxa")}
+    DECK2_BAYS = {"RADXA": ((24.5, -1.0), "y", 40, -12.5, "sled_radxa"),
+                  # INA226s between the neck flange (|y| <= 16) and the shoulder flanges (|y| >= 34)
+                  "INA_L": ((-6.0, 25.0), "x", 20, 0.0, "sled_ina"),
+                  "INA_R": ((-6.0, -25.0), "x", 20, 0.0, "sled_ina")}
     SH_FLANGE_HOLES = [(-25.0, 37.0), (-25.0, 50.0), (15.5, 37.0), (15.5, 50.0)]
     NECK_FLANGE_HOLES = [(-26.0, 12.5), (-26.0, -12.5), (2.0, 12.5), (2.0, -12.5)]
 
@@ -221,7 +223,7 @@ class Body:
             s = s.cut(cyl(1.65, (x, y, z - 1), (x, y, zt + 1)))
             what = "SO35 male thread down into SO40" if p == "deck_1" else "M3x6 from the top into SO35"
             self._hole(p, f"so{i + 1}", "clr_so", what, (x, y, zt), 3.3, 0)
-        s = s.cut(bx((-50.0, -45.0), (-10.0, 10.0), (z - 1, zt + 1)))            # back cable notch
+        s = s.cut(bx((DX[0] - 1.0, DX[0] + 2.5), (-10.0, 10.0), (z - 1, zt + 1)))  # back cable notch
         bays = self.DECK1_BAYS if p == "deck_1" else self.DECK2_BAYS
         for name, (c, axis, pitch, off, sled) in bays.items():
             for k, (x, y) in enumerate(self.bay_points(c, axis, pitch, off)):
@@ -238,8 +240,7 @@ class Body:
             for k, (x, y) in enumerate(self.NECK_FLANGE_HOLES):
                 s = s.cut(cyl(1.6, (x, y, z - 1), (x, y, zt + 1)))
                 self._hole(p, f"neck{k + 1}", "ins_m2_thru", "INS-M2 for neck_mount (M2x6)", (x, y, zt), 3.2, 0)
-            for i, (x, y) in enumerate([(26.0, 51.0), (26.0, -51.0), (-32.0, 51.0), (-32.0, -51.0), (-46.0, 25.0),
-                                        (-46.0, -25.0)]):
+            for i, (x, y) in enumerate(DECK2_SHELL_INSERTS):
                 s = s.cut(cyl(1.6, (x, y, z - 1), (x, y, zt + 1)))
                 self._hole(p, f"shell{i + 1}", "ins_m2_thru", "INS-M2, shell top ring (M2x6)", (x, y, zt), 3.2, 0)
         return s.clean()
@@ -249,10 +250,13 @@ class Body:
         "sled_pca": ("PCA", 64.0, 29.0, -6.5, False),
         "sled_perf": ("PERF", 72.0, 52.0, -22.0, False),
         "sled_radxa": ("RADXA", 65.0, 31.0, -12.5, False),
-        "sled_ubec": ("UBEC", 64.0, 29.0, 0.0, True),
-        "sled_buck": ("BUCK", 26.0, 21.0, 0.0, True),
+        "sled_ubec": ("UBEC", 64.0, 12.0, 0.0, True),     # upright: base 12 deep, the module stands on edge
+        "sled_buck": ("BUCK", 24.0, 12.0, 0.0, True),
         "sled_ina": ("INA", 25.0, 17.0, 0.0, True),
     }
+
+    UPRIGHT = {"sled_ubec", "sled_buck"}   # back wall 3 thick; the module stands against its front face, 2 ties
+    UPRIGHT_WALL = 3.0
 
     def _sleds(self):
         """Each sled is built where it sits (the left one where there are two); its drawing uses the bay centre."""
@@ -285,6 +289,8 @@ class Body:
             p0, p1 = at(u0, v0), at(u1, v1)
             return bx(sorted((p0[0], p1[0])), sorted((p0[1], p1[1])), (zt + z0, zt + z1))
 
+        if sled in self.UPRIGHT:
+            return self._upright_sled(sled, bay, code, L, W, off_v, rect, at, envelope_only)
         # board envelope above the sled
         bz0 = SLED_T + (0.0 if tie else BOSS_H) + (1.0 if tie else 0.0)
         env = rect(-b.size[0] / 2, b.size[0] / 2, -b.size[1] / 2, b.size[1] / 2, bz0 - (0 if tie else b.bottom * 0),
@@ -326,6 +332,33 @@ class Body:
                                     SLED_T, SLED_T + 2.0) if sv > 0 else
                                rect(min(q0), max(q0), sv * (b.size[1] / 2 + 0.5), sv * (b.size[1] / 2 - 4.0),
                                     SLED_T, SLED_T + 2.0))
+        return s.clean()
+
+    def _upright_sled(self, sled, bay, code, L, W, off_v, rect, at, envelope_only):
+        """Base plate on the deck (2 screws) and a back wall; the module stands on its long edge against the wall's
+        front face (+v), held by 2 cable ties through slots in the wall. Board size (length, height), thickness
+        pcb + top."""
+        b = el.BOARDS[code]
+        w0 = -W / 2 + self.UPRIGHT_WALL                  # wall front face
+        thick = b.pcb + b.top
+        env = rect(-b.size[0] / 2, b.size[0] / 2, w0 + 0.5, w0 + 0.5 + thick, SLED_T, SLED_T + b.size[1])
+        self.boards[f"{code}_{bay}"] = env
+        if envelope_only:
+            return None
+        h = b.size[1] - 2.0
+        s = fuse(rect(-L / 2, L / 2, -W / 2, W / 2, 0.0, SLED_T), rect(-L / 2, L / 2, -W / 2, w0, SLED_T, SLED_T + h))
+        p = sled
+        for k, du in enumerate((-self.bays[bay][3] / 2, self.bays[bay][3] / 2)):
+            q = at(du, off_v)
+            s = s.cut(cyl(1.15, q + [0, 0, -1], q + [0, 0, SLED_T + 1])).cut(
+                cyl(2.2, q + [0, 0, SLED_T - 2.2], q + [0, 0, SLED_T + 1]))
+            self._hole(p, f"attach{k + 1}", "cb_m2", f"M2x5 into the deck bay {bay}", q + [0, 0, SLED_T], 2.3, 0,
+                       joint=bay)
+        across = tuple(float(c) for c in at(0, 1) - at(0, 0))
+        for k, du in enumerate((-b.size[0] / 2 + 8.0, b.size[0] / 2 - 8.0)):
+            s = s.cut(rect(du - 1.5, du + 1.5, -W / 2 - 1, w0 + 1, SLED_T + h / 2 - 0.8, SLED_T + h / 2 + 0.8))
+            self._hole(p, f"tie{k + 1}", "tie", "cable tie through the wall, around the module",
+                       at(du, -W / 2, SLED_T + h / 2), 1.6, 0, direction=across, joint=bay)
         return s.clean()
 
     # ------------------------------------------------------------------ shoulder (left)

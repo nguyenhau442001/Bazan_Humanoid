@@ -48,9 +48,9 @@ BODY_PARTS = {  # part: (code, Vietnamese name, reference point name, print note
     "sled_pca": ("S1", "PCA9685 Sled (L/R)", "tâm bay trên mặt deck 0", "đế phẳng xuống bàn, trụ hướng lên"),
     "sled_perf": ("S2", "A+ Board Sled (Black Pill)", "tâm bay trên mặt deck 1", "đế phẳng xuống bàn"),
     "sled_radxa": ("S3", "Radxa Zero 3W Sled", "tâm bay trên mặt deck 2", "đế phẳng xuống bàn"),
-    "sled_ubec": ("S4", "UBEC Sled", "tâm bay trên mặt deck 1", "đế phẳng xuống bàn"),
-    "sled_buck": ("S5", "5 V Buck Sled", "tâm bay trên mặt deck 1", "đế phẳng xuống bàn"),
-    "sled_ina": ("S6", "INA226 Sled (L/R)", "tâm bay trên mặt deck 1", "đế phẳng xuống bàn"),
+    "sled_ubec": ("S4", "UBEC Sled", "tâm bay trên mặt deck 1", "đế phẳng xuống bàn, tường đứng lên"),
+    "sled_buck": ("S5", "5 V Buck Sled", "tâm bay trên mặt deck 1", "đế phẳng xuống bàn, tường đứng lên"),
+    "sled_ina": ("S6", "INA226 Sled (L/R)", "tâm bay trên mặt deck 2", "đế phẳng xuống bàn"),
     "shoulder_mount": ("A1", "Shoulder Mount (L/R)", "điểm trục vai trên mặt đầu servo",
                        "mặt bích xuống bàn, ổ servo mở lên trên"),
     "shoulder_link": ("A2", "Shoulder Link (L/R)", "điểm trục roll trên mặt đầu servo",
@@ -386,27 +386,28 @@ def main():
         "Luồn dây velcro 20 mm qua 2 khe 21 × 3 mm hai bên hốc pin. Đặt pin (dây ra phía sau), kéo velcro chặt. "
         "Pin nằm giữa 2 tường đầu (khe 1 mm mỗi đầu) và 4 cột bên.", base, ["battery"], az=35, el=45,
         focus=["pelvis_plate"])
-    d1 = ["deck_1", "sled_perf", "sled_ubec", "sled_buck", "L.sled_ina", "R.sled_ina", "board_PERF_PERF",
-          "board_UBEC_UBEC", "board_BUCK_BUCK", "board_INA_INA_L", "board_INA_INA_R"]
+    d1 = ["deck_1", "sled_perf", "sled_ubec", "sled_buck", "board_PERF_PERF", "board_UBEC_UBEC", "board_BUCK_BUCK"]
     mk = [(p, "") for p in world_holes(body, leg, "deck_1", pred=lambda h: h.kind == "ins_m2_thru")]
     add("torso_06", "Torso 6: Deck 1 on the Bench",
-        "Cấy 10 tán M2 xuyên tầng 1 (ép từ mặt trên, bằng mặt). Bắt các đế: S2 (mạch A+), S4 (UBEC), S5 (hạ áp), "
-        "S6 ×2 (INA226) — mỗi đế 2 × M2×6. UBEC, mạch hạ áp, INA226: dán băng keo xốp 1 mm rồi siết 2 dây rút "
-        "qua 4 khe. Mạch A+: 4 × M2×6 vào 4 trụ (khoan 4 lỗ Ø2.2 trên phíp 7×5 cách mép 3.5 mm; mặt dưới phíp để "
-        "trống 2 vòng Ø6 tại 2 ốc giữ đế).", d1[:6], d1[:6], marks=mk, az=35, el=50)
+        "Cấy 6 tán M2 xuyên tầng 1 (ép từ mặt trên, bằng mặt). Bắt các đế: S2 (mạch A+), S4 (UBEC), S5 (hạ áp) — "
+        "mỗi đế 2 × M2×6. UBEC và mạch hạ áp đứng dựng vào tường đế ở mép sau: dán băng keo xốp 1 mm, siết 2 dây "
+        "rút qua 2 khe trên tường. Mạch A+: 4 × M2×6 vào 4 trụ (khoan 4 lỗ Ø2.2 trên phíp 7×5 cách mép 3.5 mm; "
+        "mặt dưới phíp để trống 2 vòng Ø6 tại 2 ốc giữ đế).", d1[:4], d1[:4], marks=mk, az=35, el=50)
     so35 = [f"so35_{i + 1}" for i in range(4)]
     base += d1 + so35
     add("torso_07", "Torso 7: Deck 1 onto Standoffs, Four SO35",
         "Nối dây nguồn pin → cầu chì → công tắc → UBEC trước khi đặt tầng. Đặt tầng 1 lên 4 trụ SO40 (lỗ Ø3.3). "
         "Vặn 4 trụ SO35: ren đực xuyên qua tầng, vặn vào đầu cái SO40 — tầng bị kẹp giữa 2 trụ.",
         base, ["deck_1"] + so35, az=35, el=25, focus=["pelvis_plate", "deck_1"] + so35)
-    d2 = ["deck_2", "sled_radxa", "board_RADXA_RADXA"]
+    d2 = ["deck_2", "sled_radxa", "board_RADXA_RADXA", "L.sled_ina", "R.sled_ina", "board_INA_INA_L",
+          "board_INA_INA_R"]
     base += d2
     mk = [(p, "M3×6") if i == 0 else (p, "") for i, p in
           enumerate(world_holes(body, leg, "deck_2", pred=lambda h: h.kind == "clr_so"))]
     add("torso_08", "Torso 8: Deck 2 and Radxa",
-        "Cấy 20 tán M2 xuyên tầng 2 (2 bay Radxa, 8 giá vai, 4 giá cổ, 6 vành vỏ trên). Đế S3 vào bay (2 × M2×6), "
-        "Radxa lên 4 trụ (4 × M2×6), cổng camera hướng ra sau-giữa. Đặt tầng 2 lên SO35, 4 × M3×6 từ trên.",
+        "Cấy 24 tán M2 xuyên tầng 2 (2 bay Radxa, 4 bay INA226, 8 giá vai, 4 giá cổ, 6 vành vỏ trên). Đế S3 vào "
+        "bay (2 × M2×6), Radxa lên 4 trụ (4 × M2×6), cổng camera hướng ra sau-giữa. 2 đế S6 (INA226) giữa giá cổ "
+        "và giá vai, 2 × M2×6 mỗi đế, INA226 dán xốp và 2 dây rút. Đặt tầng 2 lên SO35, 4 × M3×6 từ trên.",
         base, d2, marks=mk, az=35, el=40, focus=["pelvis_plate", "deck_2"])
     # neck and head
     nk = ["neck_mount", "servo_neck_yaw"]
@@ -592,7 +593,7 @@ def write(body, leg, steps, holes_by, tot, cb, cl, shell_screws, S, floor, top):
     a("| Mã | Module | Kích thước | Lỗ bắt | Cao trên PCB | Đế | Bay |")
     a("| --- | --- | --- | --- | --- | --- | --- |")
     bay_of = {"PCA": "P0: PCA_L, PCA_R", "PERF": "P1: PERF", "UBEC": "P1: UBEC", "BUCK": "P1: BUCK",
-              "INA": "P1: INA_L, INA_R", "RADXA": "P2: RADXA", "CAM": "N4 (4 trụ)", "TOF": "N4 (2 trụ)",
+              "INA": "P2: INA_L, INA_R", "RADXA": "P2: RADXA", "CAM": "N4 (4 trụ)", "TOF": "N4 (2 trụ)",
               "DISP": "N3 mặt trước (dây rút)", "BATT": "P0 hốc pin (velcro)"}
     sled_of = {"PCA": "S1 ×2", "PERF": "S2", "RADXA": "S3", "UBEC": "S4", "BUCK": "S5", "INA": "S6 ×2"}
     for k, bd in el.BOARDS.items():

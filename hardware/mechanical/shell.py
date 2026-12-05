@@ -43,9 +43,9 @@ T_TOP = B.Z2T + 2.0                                     # top tabs 2.0 thick on 
 T_BOT = B.Z0 - 8.0                                      # skirt over the hip mounts
 T_LIP = 2.4                                             # bottom tabs under the pelvis plate (3.6 into the insert)
 T_RING = 3.0
-T_SPLIT = -4.0
-BOT_INSERTS = [(26.0, 48.0), (26.0, -48.0), (-30.0, 48.0), (-30.0, -48.0), (-46.0, 25.0), (-46.0, -25.0)]
-TOP_INSERTS = [(26.0, 51.0), (26.0, -51.0), (-32.0, 51.0), (-32.0, -51.0), (-46.0, 25.0), (-46.0, -25.0)]
+T_SPLIT = (B.DX[0] + B.DX[1]) / 2                       # chest / back seam at the deck middle
+BOT_INSERTS = B.PELVIS_SHELL_INSERTS
+TOP_INSERTS = B.DECK2_SHELL_INSERTS
 BADGE_Z = 138.0               # flag badge: 24 x 16 pocket, 0.6 deep, in a frame 1.0 proud
 
 # head (zero pose, moves with head_frame)

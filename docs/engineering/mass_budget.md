@@ -9,7 +9,7 @@ Tables between `gen:` markers are written by `python docs/engineering/gen_docs.p
 them by hand; CI fails if they drift.
 
 <!-- gen:stamp -->
-Generated from `docs/engineering/cad_mass.json`, `software/ros2/src/humanoid_description/urdf/bazan_cad.urdf`, `software/ai/sim/mujoco/servo_loads.csv`, `software/ros2/src/humanoid_control/scripts/bazan_gait.py`, `hardware/mechanical/hardware.py`, `docs/engineering/bom_aplus.csv` · source hash `3f27af4a141f`
+Generated from `docs/engineering/cad_mass.json`, `software/ros2/src/humanoid_description/urdf/bazan_cad.urdf`, `software/ai/sim/mujoco/servo_loads.csv`, `software/ros2/src/humanoid_control/scripts/bazan_gait.py`, `hardware/mechanical/hardware.py`, `docs/engineering/bom_aplus.csv` · source hash `ff211fe8e9f6`
 <!-- /gen:stamp -->
 
 ## Current configuration
@@ -17,11 +17,11 @@ Generated from `docs/engineering/cad_mass.json`, `software/ros2/src/humanoid_des
 <!-- gen:summary -->
 | Quantity | Value |
 | --- | ---: |
-| Total | **1728 g** |
+| Total | **1720 g** |
 | Height (floor to the top of the head) | 570 mm |
 | CoM above the floor (straight legs) | 260 mm |
-| CoM x / y from the middle of the hip points | 0.2 / 0.1 mm |
-| Whole-body inertia about CoM (roll, pitch, yaw) | 46.34 / 43.73 / 3.34 ×10⁻³ kg·m² |
+| CoM x / y from the middle of the hip points | 0.6 / -0.1 mm |
+| Whole-body inertia about CoM (roll, pitch, yaw) | 46.33 / 43.73 / 3.31 ×10⁻³ kg·m² |
 | LIPM time constant √(z/g) | 163 ms |
 <!-- /gen:summary -->
 
@@ -38,7 +38,7 @@ Mass figures that still appear in older documents describe robots that will not 
 | Group | g | Share |
 | --- | ---: | ---: |
 | Servos (with horn and screw allowance) | 755.6 | 44% |
-| Printed frame | 748.5 | 43% |
+| Printed frame | 740.5 | 43% |
 | Electronics and sensors | 95.5 | 6% |
 | Battery 2S | 57.0 | 3% |
 | TPU soles | 39.1 | 2% |
@@ -54,7 +54,7 @@ side mirrors left.
 <!-- gen:links -->
 | Link | g | CoM x / y / z (mm) | Ixx / Iyy / Izz (g·mm²) |
 | --- | ---: | ---: | ---: |
-| `base_link` | 465.0 | -3.0 / 0.4 / 129.0 | 1,122,156 / 890,780 / 567,851 |
+| `base_link` | 457.0 | -1.8 / -0.5 / 130.3 | 1,123,750 / 898,651 / 533,823 |
 | `neck_yaw_link` | 18.1 | -4.5 / -1.7 / -1.2 | 1,632 / 1,711 / 2,331 |
 | `head_pitch_link` | 30.9 | 16.3 / 0.0 / 17.2 | 12,333 / 14,134 / 15,405 |
 | `l_shoulder_pitch_link` | 19.4 | -3.3 / -2.4 / -16.5 | 2,830 / 3,057 / 2,108 |
