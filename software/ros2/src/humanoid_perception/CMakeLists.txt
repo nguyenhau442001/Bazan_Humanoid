@@ -60,6 +60,10 @@ install(TARGETS
   DESTINATION lib/${PROJECT_NAME}
 )
 
+install(PROGRAMS
+  scripts/pose_imitation_node.py
+  DESTINATION lib/${PROJECT_NAME}
+)
 # numpy-only retarget, imported by the imitation node from the same folder
 install(FILES
   scripts/pose_retarget.py

@@ -135,3 +135,13 @@ def test_one_euro_converges_and_smooths():
     out = [f(1.0 + 0.05 * rng.normal(), 1 / 30) for _ in range(300)]
     assert np.mean(out[-60:]) == pytest.approx(1.0, abs=0.02)
     assert np.std(out[-60:]) < 0.05 / 2
+
+
+def test_node_reads_the_first_person_from_a_mediapipe_result():
+    import pose_imitation_node as node                              # no ROS or MediaPipe import at module level
+    from types import SimpleNamespace as NS
+    pts = [NS(x=i, y=-i, z=0.5 * i, visibility=None if i == 3 else 0.9) for i in range(pr.N_LANDMARKS)]
+    lm, vis = node.landmarks_of(NS(pose_world_landmarks=[pts]))
+    assert lm.shape == (pr.N_LANDMARKS, 3) and lm[2].tolist() == [2, -2, 1.0]
+    assert vis[3] == 1.0 and vis[4] == pytest.approx(0.9)
+    assert node.landmarks_of(NS(pose_world_landmarks=[])) is None
