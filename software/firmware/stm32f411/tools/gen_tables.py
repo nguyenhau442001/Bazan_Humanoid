@@ -101,7 +101,8 @@ def joints():
         out.append(dict(
             name=name, servo=servo, qmin=qmin, qmax=qmax,
             board=0 if i < NLEG else 1, channel=i if i < NLEG else i - NLEG,
-            stand=stand.get(key, 0.0), crouch=crouch.get(key, 0.0),
+            # within the limits: the arm rest is the roll lower limit (A-pose), not 0
+            stand=min(max(stand.get(key, 0.0), qmin), qmax), crouch=min(max(crouch.get(key, 0.0), qmin), qmax),
             center_us=d["center_us"], us_per_rad=d["us_per_rad"], dir=d["dir"],
             min_us=d["min_us"], max_us=d["max_us"],
             pot_valid=int(pot is not None and i < NLEG),
