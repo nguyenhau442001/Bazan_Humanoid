@@ -56,7 +56,9 @@ ROLL_Y = SH_CT_Y + J.HP[1] + 8.3 + ARM_OUT  # roll pocket outboard of the should
 ROLL_Z = SH_Z - 14.0                        # low enough to leave the shoulder horn screw reachable
 ROLL_CT_X = 9.5
 ELB_CT_Y = 69.7 + ARM_OUT                   # forearm plate inner face at y = ELB_CT_Y - 11.2 = 64.5
-ELB_Z = ROLL_Z - 35.5                       # elbow pocket clears the roll pocket at any roll angle
+UPPER_ARM_EXT = 20.0                        # longer, slimmer arms; at rest the arm hangs at the roll lower limit
+FOREARM_EXT = 15.0                          # (robot.REST_ROLL) to clear the hip
+ELB_Z = ROLL_Z - 35.5 - UPPER_ARM_EXT       # elbow pocket clears the roll pocket at any roll angle
 NECK_X = -3.0
 NECK_CT_Z = Z2T + FLANGE_T + 26.5
 HEAD_Z = NECK_CT_Z + J.HP[1] + 8.3          # head pitch axis: its pocket floor on the neck horn plate
@@ -353,10 +355,11 @@ class Body:
     def _forearm(self):
         je = self.joints["elbow"]
         y = sorted(p[1] for p in je.a_range(J.HP))
-        bar = bx((-6.0, 6.0), (y[0], y[1]), (ELB_Z - 42.0, ELB_Z))
+        hz = ELB_Z - FOREARM_EXT                  # hand height reference
+        bar = bx((-6.0, 6.0), (y[0], y[1]), (hz - 42.0, ELB_Z))
         mitten = cq.Workplane().box(18.0, 10.0, 30.0).edges().fillet(3.0).val() \
-            .moved(cq.Location(cq.Vector(0.0, y[0] + 3.5, ELB_Z - 55.0)))
-        thumb = cyl(3.5, (9.0, y[0] + 3.5, ELB_Z - 50.0), (12.0, y[0] + 3.5, ELB_Z - 50.0))
+            .moved(cq.Location(cq.Vector(0.0, y[0] + 3.5, hz - 55.0)))
+        thumb = cyl(3.5, (9.0, y[0] + 3.5, hz - 50.0), (12.0, y[0] + 3.5, hz - 50.0))
         return fuse(je.horn_disc(), bar, mitten, thumb)
 
     # ------------------------------------------------------------------ neck and head

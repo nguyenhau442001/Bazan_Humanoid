@@ -24,8 +24,10 @@ ARM_CHAIN = [("shoulder_pitch", "torso", "shoulder_link", (0, 1, 0)),
              ("shoulder_roll", "shoulder_link", "upper_arm", (1, 0, 0)),
              ("elbow", "upper_arm", "forearm", (0, 1, 0))]
 HEAD_CHAIN = [("neck_yaw", "torso", "neck_link", (0, 0, 1)), ("head_pitch", "neck_link", "head_frame", (0, 1, 0))]
-RANGES = {"shoulder_pitch": (-180, 60), "shoulder_roll": (0, 160), "elbow": (-130, 0), "neck_yaw": (-90, 90),
+RANGES = {"shoulder_pitch": (-180, 60), "shoulder_roll": (10, 160), "elbow": (-130, 0), "neck_yaw": (-90, 90),
           "head_pitch": (-30, 32)}
+# Rest pose: the arms hang 10 deg out (A-pose), the roll lower limit, so the longer arms clear the hips.
+REST = {"l_shoulder_roll": RANGES["shoulder_roll"][0], "r_shoulder_roll": RANGES["shoulder_roll"][0]}
 TORSO = ["pelvis_plate", "deck_1", "deck_2", "sled_pca", "sled_perf", "sled_radxa", "sled_ubec", "sled_buck",
          "sled_ina", "shoulder_mount", "neck_mount"]
 
@@ -195,7 +197,7 @@ def sweep_poses(quick):
             {"l_shoulder_pitch": -180, "l_shoulder_roll": 90, "neck_yaw": 90, "head_pitch": 32},
             {"neck_yaw": -90, "head_pitch": -30, "l_shoulder_pitch": 60, "r_shoulder_pitch": 60},
             {"l_hip_pitch": -80, "l_knee": 120, "l_shoulder_pitch": 60, "l_elbow": -130}]
-    return out
+    return [{**REST, **q} for q in out]
 
 
 SERVICE_POSE = {"elbow": {"l_shoulder_roll": 90, "r_shoulder_roll": 90}}   # arm out sideways to reach the elbow
@@ -204,7 +206,7 @@ SERVICE_POSE = {"elbow": {"l_shoulder_roll": 90, "r_shoulder_roll": 90}}   # arm
 def tool_access(body, leg):
     out = []
     for j in body.joints.values():
-        q = SERVICE_POSE.get(j.name, {})
+        q = {**REST, **SERVICE_POSE.get(j.name, {})}
         comps = assemble(body, leg, q)
         locs = {"L": chain_T(body, ARM_CHAIN, {k[2:]: v for k, v in q.items() if k.startswith("l_")}),
                 "R": chain_T(body, ARM_CHAIN, {k[2:]: v for k, v in q.items() if k.startswith("r_")}, True)}
@@ -240,8 +242,8 @@ def main():
     quick = "--quick" in sys.argv
     body, leg = B.Body(), LEG.Leg()
     bad = 0
-    print("static fit, whole robot at the zero pose:")
-    hits = collisions(body, leg, {})
+    print("static fit, whole robot at the rest pose (arms at the roll lower limit):")
+    hits = collisions(body, leg, REST)
     for h in hits:
         print("   ", h)
     bad += len(hits)
@@ -278,7 +280,7 @@ def service_paths(body, leg):
     it) is off, in the service pose of that joint. {joint: None or what blocks it}."""
     out = {}
     for jn, j in body.joints.items():
-        q = SERVICE_POSE.get(jn, {})
+        q = {**REST, **SERVICE_POSE.get(jn, {})}
         comps = assemble(body, leg, q)
         side = "L." if jn in ("shoulder_pitch", "shoulder_roll", "elbow") else ""
         chain = ["shoulder_link", "upper_arm", "forearm"] if side else ["neck_link", "head_frame"]

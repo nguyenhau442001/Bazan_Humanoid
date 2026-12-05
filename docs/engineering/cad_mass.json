@@ -1,21 +1,21 @@
 {
- "total_g": 1723.1,
+ "total_g": 1728.0,
  "height_mm": 570.1,
  "com_mm": [
   0.2,
   0.1,
-  -29.6
+  -29.9
  ],
- "com_above_floor_mm": 260.5,
- "lipm_tc_ms": 163.0,
+ "com_above_floor_mm": 260.2,
+ "lipm_tc_ms": 162.9,
  "inertia_about_com_gmm2": [
-  46537989.0,
-  43963910.0,
-  3310292.0
+  46339892.0,
+  43734669.0,
+  3343353.0
  ],
  "groups_g": {
   "Servos (with horn and screw allowance)": 755.6,
-  "Printed frame": 743.7,
+  "Printed frame": 748.5,
   "Electronics and sensors": 95.5,
   "Battery 2S": 57.0,
   "TPU soles": 39.1,
@@ -50,29 +50,29 @@
    ]
   },
   "l_shoulder_roll_link": {
-   "g": 22.4,
+   "g": 23.8,
    "com_mm": [
-    5.2,
-    2.4,
-    -36.3
+    6.0,
+    2.5,
+    -52.5
    ],
    "I_diag_gmm2": [
-    5299.0,
-    5781.0,
-    2717.0
+    9993.0,
+    10678.0,
+    2952.0
    ]
   },
   "l_elbow_link": {
-   "g": 7.7,
+   "g": 8.7,
    "com_mm": [
     0.1,
     0.0,
-    -37.7
+    -46.4
    ],
    "I_diag_gmm2": [
-    4098.0,
-    4256.0,
-    250.0
+    6792.0,
+    6958.0,
+    265.0
    ]
   },
   "r_shoulder_pitch_link": {
@@ -89,29 +89,29 @@
    ]
   },
   "r_shoulder_roll_link": {
-   "g": 22.4,
+   "g": 23.8,
    "com_mm": [
-    5.2,
-    -2.4,
-    -36.3
+    6.0,
+    -2.5,
+    -52.5
    ],
    "I_diag_gmm2": [
-    5299.0,
-    5781.0,
-    2717.0
+    9993.0,
+    10678.0,
+    2952.0
    ]
   },
   "r_elbow_link": {
-   "g": 7.7,
+   "g": 8.7,
    "com_mm": [
     0.1,
     0.0,
-    -37.7
+    -46.4
    ],
    "I_diag_gmm2": [
-    4098.0,
-    4256.0,
-    250.0
+    6792.0,
+    6958.0,
+    265.0
    ]
   },
   "neck_yaw_link": {

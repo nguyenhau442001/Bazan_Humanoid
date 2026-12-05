@@ -97,15 +97,15 @@
         <geom size="0.0174 0.0146 0.0243" pos="0.0004 -0.0063 -0.0123" type="box" contype="0" conaffinity="0" group="1" rgba="0.88 0.88 0.86 1" density="0"/>
         <geom size="0.0174 0.0146 0.0243" pos="0.0004 -0.0063 -0.0123" type="box" conaffinity="2" rgba="0.88 0.88 0.86 1"/>
         <body name="l_shoulder_roll_link" pos="0 0 -0.014">
-          <inertial pos="0.00518 0.00243 -0.0363" quat="0.90706 -0.051962 0.182384 -0.375869" mass="0.02235" diaginertia="5.85716e-06 5.71932e-06 2.21962e-06"/>
-          <joint name="l_shoulder_roll" range="0 2.7925" actuatorfrcrange="-0.177 0.177" armature="2e-05" damping="0.02" axis="1 0 0"/>
-          <geom size="0.0145 0.0174 0.03505" pos="0.0062 -0.0012 -0.02305" type="box" contype="0" conaffinity="0" group="1" rgba="0.88 0.88 0.86 1" density="0"/>
-          <geom size="0.0145 0.0174 0.03505" pos="0.0062 -0.0012 -0.02305" type="box" conaffinity="2" rgba="0.88 0.88 0.86 1"/>
-          <body name="l_elbow_link" pos="0 -0.01825 -0.0355">
-            <inertial pos="0.00013 0 -0.03768" quat="0.706962 0.00428165 -0.00664588 0.707208" mass="0.00773" diaginertia="4.25726e-06 4.09754e-06 2.4884e-07"/>
+          <inertial pos="0.00601 0.00247 -0.05248" quat="0.399174 0.135055 0.0485204 0.905575" mass="0.0238" diaginertia="1.07527e-05 1.05969e-05 2.2739e-06"/>
+          <joint name="l_shoulder_roll" range="0.1745 2.7925" actuatorfrcrange="-0.177 0.177" armature="2e-05" damping="0.02" axis="1 0 0"/>
+          <geom size="0.0145 0.0174 0.04505" pos="0.0062 -0.0012 -0.03305" type="box" contype="0" conaffinity="0" group="1" rgba="0.88 0.88 0.86 1" density="0"/>
+          <geom size="0.0145 0.0174 0.04505" pos="0.0062 -0.0012 -0.03305" type="box" conaffinity="2" rgba="0.88 0.88 0.86 1"/>
+          <body name="l_elbow_link" pos="0 -0.01824 -0.0555">
+            <inertial pos="0.00012 0 -0.04636" quat="0.707045 0.00306794 -0.00516779 0.707143" mass="0.00872" diaginertia="6.95931e-06 6.79176e-06 2.63924e-07"/>
             <joint name="l_elbow" range="-2.2689 0" actuatorfrcrange="-0.177 0.177" armature="2e-05" damping="0.02" axis="0 1 0"/>
-            <geom size="0.012 0.005 0.041" pos="0 0.00025 -0.029" type="box" contype="0" conaffinity="0" group="1" rgba="0.88 0.88 0.86 1" density="0"/>
-            <geom size="0.012 0.005 0.041" pos="0 0.00025 -0.029" type="box" conaffinity="2" rgba="0.88 0.88 0.86 1"/>
+            <geom size="0.012 0.005 0.0485" pos="0 0.00024 -0.0365" type="box" contype="0" conaffinity="0" group="1" rgba="0.88 0.88 0.86 1" density="0"/>
+            <geom size="0.012 0.005 0.0485" pos="0 0.00024 -0.0365" type="box" conaffinity="2" rgba="0.88 0.88 0.86 1"/>
           </body>
         </body>
       </body>
@@ -115,15 +115,15 @@
         <geom size="0.0174 0.0146 0.0243" pos="0.0004 0.0063 -0.0123" type="box" contype="0" conaffinity="0" group="1" rgba="0.88 0.88 0.86 1" density="0"/>
         <geom size="0.0174 0.0146 0.0243" pos="0.0004 0.0063 -0.0123" type="box" conaffinity="2" rgba="0.88 0.88 0.86 1"/>
         <body name="r_shoulder_roll_link" pos="0 0 -0.014">
-          <inertial pos="0.00518 -0.00243 -0.0363" quat="0.90706 0.051962 0.182384 0.375869" mass="0.02235" diaginertia="5.85716e-06 5.71932e-06 2.21962e-06"/>
-          <joint name="r_shoulder_roll" range="-2.7925 0" actuatorfrcrange="-0.177 0.177" armature="2e-05" damping="0.02" axis="1 0 0"/>
-          <geom size="0.0145 0.0174 0.03505" pos="0.0062 0.0012 -0.02305" type="box" contype="0" conaffinity="0" group="1" rgba="0.88 0.88 0.86 1" density="0"/>
-          <geom size="0.0145 0.0174 0.03505" pos="0.0062 0.0012 -0.02305" type="box" conaffinity="2" rgba="0.88 0.88 0.86 1"/>
-          <body name="r_elbow_link" pos="0 0.01825 -0.0355">
-            <inertial pos="0.00013 0 -0.03768" quat="0.707208 -0.00664588 0.00428165 0.706962" mass="0.00773" diaginertia="4.25726e-06 4.09754e-06 2.4884e-07"/>
+          <inertial pos="0.00601 -0.00247 -0.05248" quat="0.905575 0.0485204 0.135055 0.399174" mass="0.0238" diaginertia="1.07527e-05 1.05969e-05 2.2739e-06"/>
+          <joint name="r_shoulder_roll" range="-2.7925 -0.1745" actuatorfrcrange="-0.177 0.177" armature="2e-05" damping="0.02" axis="1 0 0"/>
+          <geom size="0.0145 0.0174 0.04505" pos="0.0062 0.0012 -0.03305" type="box" contype="0" conaffinity="0" group="1" rgba="0.88 0.88 0.86 1" density="0"/>
+          <geom size="0.0145 0.0174 0.04505" pos="0.0062 0.0012 -0.03305" type="box" conaffinity="2" rgba="0.88 0.88 0.86 1"/>
+          <body name="r_elbow_link" pos="0 0.01824 -0.0555">
+            <inertial pos="0.00012 0 -0.04636" quat="0.707143 -0.00516779 0.00306794 0.707045" mass="0.00872" diaginertia="6.95931e-06 6.79176e-06 2.63924e-07"/>
             <joint name="r_elbow" range="-2.2689 0" actuatorfrcrange="-0.177 0.177" armature="2e-05" damping="0.02" axis="0 1 0"/>
-            <geom size="0.012 0.005 0.041" pos="0 -0.00025 -0.029" type="box" contype="0" conaffinity="0" group="1" rgba="0.88 0.88 0.86 1" density="0"/>
-            <geom size="0.012 0.005 0.041" pos="0 -0.00025 -0.029" type="box" conaffinity="2" rgba="0.88 0.88 0.86 1"/>
+            <geom size="0.012 0.005 0.0485" pos="0 -0.00024 -0.0365" type="box" contype="0" conaffinity="0" group="1" rgba="0.88 0.88 0.86 1" density="0"/>
+            <geom size="0.012 0.005 0.0485" pos="0 -0.00024 -0.0365" type="box" conaffinity="2" rgba="0.88 0.88 0.86 1"/>
           </body>
         </body>
       </body>
@@ -164,10 +164,10 @@
     <general name="r_ankle_pitch" joint="r_ankle_pitch" ctrlrange="-0.7854 0.7854" ctrllimited="true" forcelimited="true" forcerange="-1.961 1.961" biastype="affine" gainprm="34.3032" biasprm="0 -34.3032 -0.03"/>
     <general name="r_ankle_roll" joint="r_ankle_roll" ctrlrange="-0.3491 0.3491" ctrllimited="true" forcelimited="true" forcerange="-1.961 1.961" biastype="affine" gainprm="34.3032" biasprm="0 -34.3032 -0.03"/>
     <general name="l_shoulder_pitch" joint="l_shoulder_pitch" ctrlrange="-3.1416 1.0472" ctrllimited="true" forcelimited="true" forcerange="-0.216 0.216" biastype="affine" gainprm="3.77843" biasprm="0 -3.77843 -0.03"/>
-    <general name="l_shoulder_roll" joint="l_shoulder_roll" ctrlrange="0 2.7925" ctrllimited="true" forcelimited="true" forcerange="-0.177 0.177" biastype="affine" gainprm="3.09621" biasprm="0 -3.09621 -0.03"/>
+    <general name="l_shoulder_roll" joint="l_shoulder_roll" ctrlrange="0.1745 2.7925" ctrllimited="true" forcelimited="true" forcerange="-0.177 0.177" biastype="affine" gainprm="3.09621" biasprm="0 -3.09621 -0.03"/>
     <general name="l_elbow" joint="l_elbow" ctrlrange="-2.2689 0" ctrllimited="true" forcelimited="true" forcerange="-0.177 0.177" biastype="affine" gainprm="3.09621" biasprm="0 -3.09621 -0.03"/>
     <general name="r_shoulder_pitch" joint="r_shoulder_pitch" ctrlrange="-3.1416 1.0472" ctrllimited="true" forcelimited="true" forcerange="-0.216 0.216" biastype="affine" gainprm="3.77843" biasprm="0 -3.77843 -0.03"/>
-    <general name="r_shoulder_roll" joint="r_shoulder_roll" ctrlrange="-2.7925 0" ctrllimited="true" forcelimited="true" forcerange="-0.177 0.177" biastype="affine" gainprm="3.09621" biasprm="0 -3.09621 -0.03"/>
+    <general name="r_shoulder_roll" joint="r_shoulder_roll" ctrlrange="-2.7925 -0.1745" ctrllimited="true" forcelimited="true" forcerange="-0.177 0.177" biastype="affine" gainprm="3.09621" biasprm="0 -3.09621 -0.03"/>
     <general name="r_elbow" joint="r_elbow" ctrlrange="-2.2689 0" ctrllimited="true" forcelimited="true" forcerange="-0.177 0.177" biastype="affine" gainprm="3.09621" biasprm="0 -3.09621 -0.03"/>
     <general name="neck_yaw" joint="neck_yaw" ctrlrange="-1.5708 1.5708" ctrllimited="true" forcelimited="true" forcerange="-0.177 0.177" biastype="affine" gainprm="3.09621" biasprm="0 -3.09621 -0.03"/>
     <general name="head_pitch" joint="head_pitch" ctrlrange="-0.5236 0.5585" ctrllimited="true" forcelimited="true" forcerange="-0.177 0.177" biastype="affine" gainprm="3.09621" biasprm="0 -3.09621 -0.03"/>
