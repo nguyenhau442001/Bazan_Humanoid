@@ -5,31 +5,46 @@
   <default>
     <geom contype="1" conaffinity="0" condim="3"/>
     <joint damping="0.5" armature="0.02"/>
+    <default class="col"><geom group="3" rgba="0.6 0.6 0.6 0.4"/></default>
+    <default class="vis"><geom contype="0" conaffinity="0" group="1" mass="0"/></default>
   </default>
-  <visual><global offwidth="1280" offheight="720"/></visual>
+  <asset>
+    <material name="white" rgba="0.93 0.95 0.96 1" specular="0.4" shininess="0.6"/>
+    <material name="pearl" rgba="0.86 0.89 0.92 1" specular="0.4" shininess="0.6"/>
+    <material name="navy" rgba="0.18 0.29 0.48 1" specular="0.3" shininess="0.4"/>
+    <material name="orange" rgba="0.94 0.48 0.24 1" specular="0.3" shininess="0.4"/>
+    <material name="grey" rgba="0.79 0.82 0.86 1"/>
+    <material name="visor" rgba="0.04 0.07 0.15 1" specular="0.9" shininess="0.95" reflectance="0.2"/>
+    <material name="cyan" rgba="0.5 0.85 1 1" emission="1"/>
+    <material name="red" rgba="0.85 0.15 0.11 1"/>
+    <material name="yellow" rgba="1 0.87 0 1" emission="0.5"/>
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.78 0.8 0.83" rgb2="0.72 0.74 0.77" width="512"
+             height="512"/>
+    <material name="floor" texture="grid" texrepeat="8 8" reflectance="0.1"/>
+  </asset>
+  <visual><global offwidth="1920" offheight="1080"/><quality shadowsize="4096"/></visual>
   <worldbody>
-    <light pos="0 0 4" dir="0 0 -1"/>
-    <geom name="floor" type="plane" size="10 10 0.1" contype="0" conaffinity="1" rgba="0.7 0.72 0.75 1"/>
-    <body name="pelvis" pos="0 0 0.922">
+    <light pos="1.5 -1.5 4" dir="-0.35 0.35 -1" diffuse="0.8 0.8 0.8" castshadow="true"/>
+    <light pos="-2 2 3" dir="0.5 -0.5 -0.6" diffuse="0.35 0.35 0.4" castshadow="false"/>
+    <geom name="floor" type="plane" size="10 10 0.1" contype="0" conaffinity="1" material="floor"/>
+    <body name="pelvis" pos="0 0 0.922"><geom class="vis" type="ellipsoid" size="0.11 0.165 0.08" pos="0 0 0.03" material="white"/><geom class="vis" type="box" size="0.005 0.03 0.025" pos="0.112 0 0.02" material="orange"/>
       <freejoint name="root"/>
       <site name="imu" pos="0 0 0.05"/>
-      <geom type="box" size="0.09 0.15 0.07" pos="0 0 0.04" mass="5.2" rgba="0.93 0.95 0.96 1"/>
+      <geom type="box" size="0.09 0.15 0.07" pos="0 0 0.04" mass="5.2" class="col"/>
 
     <body name="l_hip_yaw_link" pos="0 0.1 0"><joint name="l_hip_yaw_joint" axis="0 0 1" range="-45 45"/>
-      <geom type="cylinder" size="0.055 0.03" pos="0 0 0.02" mass="2.0" rgba="0.18 0.29 0.48 1"/>
-      <body name="l_hip_roll_link"><joint name="l_hip_roll_joint" axis="1 0 0" range="-30 45"/>
-        <geom type="cylinder" size="0.06 0.03" euler="0 90 0" mass="2.0" rgba="0.18 0.29 0.48 1"/>
-        <body name="l_thigh_link"><joint name="l_hip_pitch_joint" axis="0 1 0" range="-120 40"/>
-          <geom type="capsule" fromto="0 0 -0.03 0 0 -0.376" size="0.075" mass="3.6"
-                rgba="0.93 0.95 0.96 1"/>
-          <body name="l_shank_link" pos="0 0 -0.426"><joint name="l_knee_joint" axis="0 1 0" range="0 150"/>
-            <geom type="capsule" fromto="0 0 -0.03 0 0 -0.361" size="0.06" mass="2.6"
-                  rgba="0.93 0.95 0.96 1"/>
+      <geom type="cylinder" size="0.055 0.03" pos="0 0 0.02" mass="2.0" class="col"/>
+      <body name="l_hip_roll_link"><joint name="l_hip_roll_joint" axis="1 0 0" range="-30 45"/><geom class="vis" type="ellipsoid" size="0.075 0.065 0.06" pos="0 0 -0.02" material="navy"/>
+        <geom type="cylinder" size="0.06 0.03" euler="0 90 0" mass="2.0" class="col"/>
+        <body name="l_thigh_link"><joint name="l_hip_pitch_joint" axis="0 1 0" range="-120 40"/><geom class="vis" type="ellipsoid" size="0.088 0.085 0.21" pos="0 0 -0.2" material="white"/><geom class="vis" type="ellipsoid" size="0.07 0.068 0.08" pos="0 0 -0.34" material="white"/>
+          <geom type="capsule" fromto="0 0 -0.03 0 0 -0.376" size="0.075" mass="3.6" class="col"/>
+          <body name="l_shank_link" pos="0 0 -0.426"><joint name="l_knee_joint" axis="0 1 0" range="0 150"/><geom class="vis" type="box" size="0.05 0.058 0.05" pos="0 0 0" material="navy"/><geom class="vis" type="box" size="0.016 0.042 0.034" pos="0.055 0 0.004" material="orange"/><geom class="vis" type="ellipsoid" size="0.072 0.07 0.19" pos="0 0 -0.2" material="white"/><geom class="vis" type="cylinder" size="0.045 0.02" pos="0 0 -0.36" material="navy"/>
+            <geom type="capsule" fromto="0 0 -0.03 0 0 -0.361" size="0.06" mass="2.6" class="col"/>
             <body name="l_ankle_link" pos="0 0 -0.421"><joint name="l_ankle_pitch_joint" axis="0 1 0" range="-50 30"/>
-              <geom type="sphere" size="0.03" mass="0.2" rgba="0.18 0.29 0.48 1"/>
-              <body name="l_foot_link"><joint name="l_ankle_roll_joint" axis="1 0 0" range="-20 20"/>
+              <geom type="sphere" size="0.03" mass="0.2" class="col"/>
+              <body name="l_foot_link"><joint name="l_ankle_roll_joint" axis="1 0 0" range="-20 20"/><geom class="vis" type="ellipsoid" size="0.14 0.068 0.048" pos="0.035 0 -0.03" material="white"/><geom class="vis" type="box" size="0.135 0.06 0.012" pos="0.03 0 -0.063" material="navy"/>
                 <geom name="l_foot" type="box" size="0.13 0.05 0.02" pos="0.03 0 -0.055"
-                      mass="1.0" friction="1.0 0.02 0.01" rgba="0.18 0.29 0.48 1"/>
+                      mass="1.0" friction="1.0 0.02 0.01" class="col"/>
                 <site name="l_sole" pos="0.03 0 -0.075"/>
               </body>
             </body>
@@ -39,20 +54,18 @@
     </body>
 
     <body name="r_hip_yaw_link" pos="0 -0.1 0"><joint name="r_hip_yaw_joint" axis="0 0 1" range="-45 45"/>
-      <geom type="cylinder" size="0.055 0.03" pos="0 0 0.02" mass="2.0" rgba="0.18 0.29 0.48 1"/>
-      <body name="r_hip_roll_link"><joint name="r_hip_roll_joint" axis="1 0 0" range="-45 30"/>
-        <geom type="cylinder" size="0.06 0.03" euler="0 90 0" mass="2.0" rgba="0.18 0.29 0.48 1"/>
-        <body name="r_thigh_link"><joint name="r_hip_pitch_joint" axis="0 1 0" range="-120 40"/>
-          <geom type="capsule" fromto="0 0 -0.03 0 0 -0.376" size="0.075" mass="3.6"
-                rgba="0.93 0.95 0.96 1"/>
-          <body name="r_shank_link" pos="0 0 -0.426"><joint name="r_knee_joint" axis="0 1 0" range="0 150"/>
-            <geom type="capsule" fromto="0 0 -0.03 0 0 -0.361" size="0.06" mass="2.6"
-                  rgba="0.93 0.95 0.96 1"/>
+      <geom type="cylinder" size="0.055 0.03" pos="0 0 0.02" mass="2.0" class="col"/>
+      <body name="r_hip_roll_link"><joint name="r_hip_roll_joint" axis="1 0 0" range="-45 30"/><geom class="vis" type="ellipsoid" size="0.075 0.065 0.06" pos="0 0 -0.02" material="navy"/>
+        <geom type="cylinder" size="0.06 0.03" euler="0 90 0" mass="2.0" class="col"/>
+        <body name="r_thigh_link"><joint name="r_hip_pitch_joint" axis="0 1 0" range="-120 40"/><geom class="vis" type="ellipsoid" size="0.088 0.085 0.21" pos="0 0 -0.2" material="white"/><geom class="vis" type="ellipsoid" size="0.07 0.068 0.08" pos="0 0 -0.34" material="white"/>
+          <geom type="capsule" fromto="0 0 -0.03 0 0 -0.376" size="0.075" mass="3.6" class="col"/>
+          <body name="r_shank_link" pos="0 0 -0.426"><joint name="r_knee_joint" axis="0 1 0" range="0 150"/><geom class="vis" type="box" size="0.05 0.058 0.05" pos="0 0 0" material="navy"/><geom class="vis" type="box" size="0.016 0.042 0.034" pos="0.055 0 0.004" material="orange"/><geom class="vis" type="ellipsoid" size="0.072 0.07 0.19" pos="0 0 -0.2" material="white"/><geom class="vis" type="cylinder" size="0.045 0.02" pos="0 0 -0.36" material="navy"/>
+            <geom type="capsule" fromto="0 0 -0.03 0 0 -0.361" size="0.06" mass="2.6" class="col"/>
             <body name="r_ankle_link" pos="0 0 -0.421"><joint name="r_ankle_pitch_joint" axis="0 1 0" range="-50 30"/>
-              <geom type="sphere" size="0.03" mass="0.2" rgba="0.18 0.29 0.48 1"/>
-              <body name="r_foot_link"><joint name="r_ankle_roll_joint" axis="1 0 0" range="-20 20"/>
+              <geom type="sphere" size="0.03" mass="0.2" class="col"/>
+              <body name="r_foot_link"><joint name="r_ankle_roll_joint" axis="1 0 0" range="-20 20"/><geom class="vis" type="ellipsoid" size="0.14 0.068 0.048" pos="0.035 0 -0.03" material="white"/><geom class="vis" type="box" size="0.135 0.06 0.012" pos="0.03 0 -0.063" material="navy"/>
                 <geom name="r_foot" type="box" size="0.13 0.05 0.02" pos="0.03 0 -0.055"
-                      mass="1.0" friction="1.0 0.02 0.01" rgba="0.18 0.29 0.48 1"/>
+                      mass="1.0" friction="1.0 0.02 0.01" class="col"/>
                 <site name="r_sole" pos="0.03 0 -0.075"/>
               </body>
             </body>
@@ -60,42 +73,40 @@
         </body>
       </body>
     </body>
-    <body name="torso_link" pos="0 0 0.1"><joint name="waist_yaw_joint" axis="0 0 1" range="-90 90"/>
-      <geom type="box" size="0.11 0.17 0.21" pos="0 0 0.23" mass="10.5" rgba="0.93 0.95 0.96 1"/>
+    <body name="torso_link" pos="0 0 0.1"><joint name="waist_yaw_joint" axis="0 0 1" range="-90 90"/><geom class="vis" type="ellipsoid" size="0.10 0.14 0.04" pos="0 0 0.01" material="navy"/><geom class="vis" type="box" size="0.08 0.12 0.09" pos="0 0 0.11" material="navy"/><geom class="vis" type="box" size="0.012 0.048 0.022" pos="0.085 -0.055 0.055" material="white"/><geom class="vis" type="box" size="0.012 0.048 0.022" pos="0.085 0.055 0.055" material="white"/><geom class="vis" type="box" size="0.012 0.048 0.022" pos="0.085 -0.055 0.11" material="white"/><geom class="vis" type="box" size="0.012 0.048 0.022" pos="0.085 0.055 0.11" material="white"/><geom class="vis" type="box" size="0.012 0.048 0.022" pos="0.085 -0.055 0.165" material="white"/><geom class="vis" type="box" size="0.012 0.048 0.022" pos="0.085 0.055 0.165" material="white"/><geom class="vis" type="ellipsoid" size="0.12 0.17 0.10" pos="0 0 0.22" material="white"/><geom class="vis" type="ellipsoid" size="0.13 0.235 0.13" pos="0 0 0.335" material="white"/><geom class="vis" type="ellipsoid" size="0.03 0.1 0.05" pos="0.1 0.09 0.35" material="pearl" euler="0 0 -14"/><geom class="vis" type="ellipsoid" size="0.03 0.1 0.05" pos="0.1 -0.09 0.35" material="pearl" euler="0 0 14"/><geom class="vis" type="box" size="0.006 0.05 0.03" pos="0.128 0 0.245" material="grey"/><geom class="vis" type="box" size="0.004 0.042 0.022" pos="0.133 0 0.245" material="visor"/><geom class="vis" type="box" size="0.002 0.032 0.003" pos="0.137 0 0.245" material="cyan"/><geom class="vis" type="box" size="0.004 0.028 0.018" pos="0.118 0.15 0.37" material="red" euler="0 -20 0"/><geom class="vis" type="sphere" size="0.007" pos="0.123 0.15 0.37" material="yellow"/>
+      <geom type="box" size="0.11 0.17 0.21" pos="0 0 0.23" mass="10.5" class="col"/>
 
-      <body name="l_shoulder_pitch_link" pos="0 0.205 0.4"><joint name="l_shoulder_pitch_joint" axis="0 1 0" range="-180 60"/>
-        <geom type="sphere" size="0.07" mass="1.1" rgba="0.93 0.95 0.96 1"/>
+      <body name="l_shoulder_pitch_link" pos="0 0.205 0.4"><joint name="l_shoulder_pitch_joint" axis="0 1 0" range="-180 60"/><geom class="vis" type="ellipsoid" size="0.1 0.1 0.085" pos="0 0.020 0.0" material="orange"/><geom class="vis" type="ellipsoid" size="0.096 0.096 0.08" pos="0 0.030 0.018" material="white"/>
+        <geom type="sphere" size="0.07" mass="1.1" class="col"/>
         <body name="l_shoulder_roll_link"><joint name="l_shoulder_roll_joint" axis="1 0 0" range="-10 180"/>
-          <geom type="cylinder" size="0.045 0.03" pos="0 0 -0.06" mass="0.6" rgba="0.18 0.29 0.48 1"/>
-          <body name="l_upper_arm_link"><joint name="l_shoulder_yaw_joint" axis="0 0 1" range="-90 90"/>
-            <geom type="capsule" fromto="0 0 -0.08 0 0 -0.270" size="0.05" mass="1.0"
-                  rgba="0.93 0.95 0.96 1"/>
-            <body name="l_forearm_link" pos="0 0 -0.31"><joint name="l_elbow_joint" axis="0 1 0" range="-145 0"/>
+          <geom type="cylinder" size="0.045 0.03" pos="0 0 -0.06" mass="0.6" class="col"/>
+          <body name="l_upper_arm_link"><joint name="l_shoulder_yaw_joint" axis="0 0 1" range="-90 90"/><geom class="vis" type="ellipsoid" size="0.058 0.058 0.13" pos="0 0 -0.17" material="white"/>
+            <geom type="capsule" fromto="0 0 -0.08 0 0 -0.270" size="0.05" mass="1.0" class="col"/>
+            <body name="l_forearm_link" pos="0 0 -0.31"><joint name="l_elbow_joint" axis="0 1 0" range="-145 0"/><geom class="vis" type="sphere" size="0.048" pos="0 0 0" material="navy"/><geom class="vis" type="ellipsoid" size="0.055 0.055 0.11" pos="0 0 -0.12" material="white"/><geom class="vis" type="cylinder" size="0.04 0.018" pos="0 0 -0.245" material="navy"/><geom class="vis" type="ellipsoid" size="0.045 0.05 0.075" pos="0 0 -0.32" material="white"/>
               <geom type="capsule" fromto="0 0 -0.03 0 0 -0.370" size="0.045"
-                    mass="0.8" rgba="0.93 0.95 0.96 1"/>
+                    mass="0.8" class="col"/>
             </body>
           </body>
         </body>
       </body>
 
-      <body name="r_shoulder_pitch_link" pos="0 -0.205 0.4"><joint name="r_shoulder_pitch_joint" axis="0 1 0" range="-180 60"/>
-        <geom type="sphere" size="0.07" mass="1.1" rgba="0.93 0.95 0.96 1"/>
+      <body name="r_shoulder_pitch_link" pos="0 -0.205 0.4"><joint name="r_shoulder_pitch_joint" axis="0 1 0" range="-180 60"/><geom class="vis" type="ellipsoid" size="0.1 0.1 0.085" pos="0 -0.020 0.0" material="orange"/><geom class="vis" type="ellipsoid" size="0.096 0.096 0.08" pos="0 -0.030 0.018" material="white"/>
+        <geom type="sphere" size="0.07" mass="1.1" class="col"/>
         <body name="r_shoulder_roll_link"><joint name="r_shoulder_roll_joint" axis="1 0 0" range="-180 10"/>
-          <geom type="cylinder" size="0.045 0.03" pos="0 0 -0.06" mass="0.6" rgba="0.18 0.29 0.48 1"/>
-          <body name="r_upper_arm_link"><joint name="r_shoulder_yaw_joint" axis="0 0 1" range="-90 90"/>
-            <geom type="capsule" fromto="0 0 -0.08 0 0 -0.270" size="0.05" mass="1.0"
-                  rgba="0.93 0.95 0.96 1"/>
-            <body name="r_forearm_link" pos="0 0 -0.31"><joint name="r_elbow_joint" axis="0 1 0" range="-145 0"/>
+          <geom type="cylinder" size="0.045 0.03" pos="0 0 -0.06" mass="0.6" class="col"/>
+          <body name="r_upper_arm_link"><joint name="r_shoulder_yaw_joint" axis="0 0 1" range="-90 90"/><geom class="vis" type="ellipsoid" size="0.058 0.058 0.13" pos="0 0 -0.17" material="white"/>
+            <geom type="capsule" fromto="0 0 -0.08 0 0 -0.270" size="0.05" mass="1.0" class="col"/>
+            <body name="r_forearm_link" pos="0 0 -0.31"><joint name="r_elbow_joint" axis="0 1 0" range="-145 0"/><geom class="vis" type="sphere" size="0.048" pos="0 0 0" material="navy"/><geom class="vis" type="ellipsoid" size="0.055 0.055 0.11" pos="0 0 -0.12" material="white"/><geom class="vis" type="cylinder" size="0.04 0.018" pos="0 0 -0.245" material="navy"/><geom class="vis" type="ellipsoid" size="0.045 0.05 0.075" pos="0 0 -0.32" material="white"/>
               <geom type="capsule" fromto="0 0 -0.03 0 0 -0.370" size="0.045"
-                    mass="0.8" rgba="0.93 0.95 0.96 1"/>
+                    mass="0.8" class="col"/>
             </body>
           </body>
         </body>
       </body>
-      <body name="neck_link" pos="0 0 0.498"><joint name="neck_yaw_joint" axis="0 0 1" range="-80 80"/>
-        <geom type="cylinder" size="0.04 0.03" pos="0 0 -0.02" mass="0.3" rgba="0.18 0.29 0.48 1"/>
-        <body name="head_link"><joint name="neck_pitch_joint" axis="0 1 0" range="-30 40"/>
-          <geom type="box" size="0.11 0.10 0.11" pos="0 0 0.11" mass="1.7" rgba="0.93 0.95 0.96 1"/>
+      <body name="neck_link" pos="0 0 0.498"><joint name="neck_yaw_joint" axis="0 0 1" range="-80 80"/><geom class="vis" type="cylinder" size="0.055 0.04" pos="0 0 -0.01" material="navy"/>
+        <geom type="cylinder" size="0.04 0.03" pos="0 0 -0.02" mass="0.3" class="col"/>
+        <body name="head_link"><joint name="neck_pitch_joint" axis="0 1 0" range="-30 40"/><geom class="vis" type="ellipsoid" size="0.125 0.125 0.115" pos="0 0 0.11" material="white"/><geom class="vis" type="ellipsoid" size="0.07 0.108 0.065" pos="0.065 0 0.105" material="visor"/><geom class="vis" type="capsule" size="0.011" material="cyan" fromto="0.128 0.028 0.115 0.124 0.072 0.12"/><geom class="vis" type="capsule" size="0.011" material="cyan" fromto="0.128 -0.028 0.115 0.124 -0.072 0.12"/><geom class="vis" type="box" size="0.025 0.05 0.014" pos="0.09 0 0.04" material="navy"/><geom class="vis" type="cylinder" size="0.035 0.018" pos="0 0.12 0.1" material="navy" euler="90 0 0"/><geom class="vis" type="cylinder" size="0.035 0.018" pos="0 -0.12 0.1" material="navy" euler="90 0 0"/><geom class="vis" type="box" size="0.006 0.004 0.018" pos="0 0.139 0.1" material="cyan"/><geom class="vis" type="box" size="0.006 0.004 0.018" pos="0 -0.139 0.1" material="cyan"/>
+          <geom type="box" size="0.11 0.10 0.11" pos="0 0 0.11" mass="1.7" class="col"/>
           <site name="head_top" pos="0 0 0.22"/>
         </body>
       </body>
