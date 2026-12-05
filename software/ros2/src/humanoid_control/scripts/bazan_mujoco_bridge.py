@@ -99,7 +99,8 @@ def make_node():
             times = [pt.time_from_start.sec + pt.time_from_start.nanosec * 1e-9 for pt in msg.points]
             self.sim.set_trajectory(msg.joint_names, times, [list(pt.positions) for pt in msg.points],
                                     start=stamp if stamp > 0 else None)
-            self.get_logger().info(f"trajectory: {len(times)} points, {times[-1]:.1f} s")
+            self.get_logger().info(f"trajectory: {len(times)} points, {times[-1]:.1f} s",
+                                   throttle_duration_sec=5.0)       # streamed goals (imitation) arrive at 30 Hz
 
         def on_commands(self, msg):
             if len(msg.data) != len(mm.JOINTS):

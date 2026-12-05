@@ -19,6 +19,8 @@
   <depend>humanoid_infrastructure</depend>
   <depend>libopencv-dev</depend>
   <exec_depend>rclpy</exec_depend>
+  <exec_depend>builtin_interfaces</exec_depend>
+  <exec_depend>trajectory_msgs</exec_depend>
   <exec_depend>humanoid_description</exec_depend>
   <exec_depend>humanoid_control</exec_depend>
   <exec_depend>robot_state_publisher</exec_depend>

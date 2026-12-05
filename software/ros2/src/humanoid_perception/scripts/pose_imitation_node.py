@@ -3,11 +3,14 @@
 
 The legs come from another JointState source (base_topic, e.g. bazan_playback.py in the standing pose, remapped);
 this node overrides the arm and head joints and republishes all of them on /joint_states. Without a base source it
-publishes the arm and head joints only.
+publishes the arm and head joints only. With output:=commands it drives the MuJoCo bridge (or the robot) instead:
+each frame becomes a one-point JointTrajectory for the arm and head joints, reached in one frame period, on
+/joint_trajectory_controller/joint_trajectory; the legs keep their own targets.
 
 Needs MediaPipe (pip install mediapipe, 0.10.x Tasks API) and the Pose Landmarker model, downloaded once to
 model_path. On macOS run it natively (not in a container) so it can open the camera.
-    ros2 launch humanoid_description bazan_imitation.launch.py
+    ros2 launch humanoid_perception bazan_imitation.launch.py             # RViz only, no physics
+    ros2 launch humanoid_perception bazan_imitation_mujoco.launch.py      # MuJoCo physics
 """
 import os
 import time
@@ -51,7 +54,9 @@ def make_node():
     import mediapipe as mp
     from mediapipe.tasks.python import BaseOptions, vision
     from rclpy.node import Node
+    from builtin_interfaces.msg import Duration
     from sensor_msgs.msg import JointState
+    from trajectory_msgs.msg import JointTrajectory, JointTrajectoryPoint
 
     class PoseImitation(Node):
         def __init__(self):
@@ -70,6 +75,7 @@ def make_node():
             p("rate", 30.0)
             p("base_topic", "/stand/joint_states")
             p("preview", True)
+            p("output", "joint_states")                   # or "commands": drive the bridge / robot
             g = self.get_parameter
 
             urdf = g("robot_description").value
@@ -94,7 +100,15 @@ def make_node():
             self.last_ms = -1
             self.base = {}
             self.create_subscription(JointState, g("base_topic").value, self.on_base, 10)
-            self.pub = self.create_publisher(JointState, "/joint_states", 10)
+            self.commands = g("output").value == "commands"
+            if self.commands:
+                self.pub = self.create_publisher(JointTrajectory, "/joint_trajectory_controller/joint_trajectory", 10)
+                ns = int(1e9 / g("rate").value)
+                self.point = lambda q: JointTrajectoryPoint(positions=[float(q[j]) for j in pr.UPPER_JOINTS],
+                                                            time_from_start=Duration(sec=0, nanosec=ns))
+                self.JointTrajectory = JointTrajectory
+            else:
+                self.pub = self.create_publisher(JointState, "/joint_states", 10)
             self.JointState = JointState
             self.create_timer(1.0 / g("rate").value, self.tick)
             self.get_logger().info(f"imitating from camera {g('camera').value}, mirror={g('mirror').value}")
@@ -114,14 +128,20 @@ def make_node():
             found = landmarks_of(self.landmarker.detect_for_video(
                 self.mp_image(image_format=self.image_format, data=rgb), ms))
             q = self.retarget.update(*found, t) if found else self.retarget.q
+            if self.commands:                            # zero stamp: the goal starts on arrival
+                self.pub.publish(self.JointTrajectory(joint_names=list(pr.UPPER_JOINTS), points=[self.point(q)]))
+            else:
+                self.publish_states(q)
+            if self.preview:
+                self.show(frame, found is not None, q)
+
+        def publish_states(self, q):
             joints = {**self.base, **q}
             js = self.JointState()
             js.header.stamp = self.get_clock().now().to_msg()
             js.name = list(joints)
             js.position = [float(v) for v in joints.values()]
             self.pub.publish(js)
-            if self.preview:
-                self.show(frame, found is not None, q)
 
         def show(self, frame, tracking, q):
             cv2 = self.cv2

@@ -600,6 +600,7 @@ colcon --log-base .mac/log build --build-base .mac/build --install-base .mac/ins
   --cmake-args -DPython3_EXECUTABLE="$CONDA_PREFIX/bin/python" -DPython3_FIND_STRATEGY=LOCATION
 source .mac/install/setup.zsh
 ros2 launch humanoid_perception bazan_imitation.launch.py   # mirror:=false, camera:=1, preview:=false
+ros2 launch humanoid_perception bazan_imitation_mujoco.launch.py   # the same in MuJoCo physics (viewer:=true)
 ```
 *For detailed macOS / Ubuntu VM installation, see [Getting Started & Simulation Guide](docs/getting_started.md).*
 
