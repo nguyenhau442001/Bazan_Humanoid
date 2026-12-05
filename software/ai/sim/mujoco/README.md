@@ -59,3 +59,18 @@ The same open-loop trajectory was also run against servo and floor variations (n
 
 There is no feedback in this gait. Measure deadband, stiffness and stall on the P0 bench before trusting it on the
 real robot, and keep a TPU sole for friction.
+
+## HAU-01, the human-size model (simulation only)
+
+`hau01_mjcf.py` holds the spec of HAU-01 (1.74 m, about 48 kg, 23 joints) and writes `hau01.xml`: segment heights of a
+1.74 m adult, a mass budget per link and actuators assumed from the RobStride datasheets (RS04 at hip roll and pitch,
+knee and waist, RS03 at hip yaw, ankle and shoulder, RS02 at the arm and neck). There is no CAD for it yet.
+
+```zsh
+python3 sim/mujoco/hau01_mjcf.py            # regenerate hau01.xml (--check in CI)
+python3 sim/mujoco/check_hau01.py           # mass, height, stand and squat torques against rated and peak
+```
+
+`check_hau01.py` today: 47.5 kg, 1.740 m. Standing (knees 10°) every joint stays under 20 % of its rated torque. In a
+60° squat the knees need 44 Nm, 1.09 × the RS04 rated torque and 0.36 × its peak: the knee is the joint to watch.
+
