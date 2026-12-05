@@ -5,9 +5,9 @@
   "detail": "58.500"
  },
  {
-  "check": "tờ 1 [front] 133.25 = giá trị trên CAD",
+  "check": "tờ 1 [front] 148.25 = giá trị trên CAD",
   "ok": true,
-  "detail": "133.250"
+  "detail": "148.250"
  },
  {
   "check": "tờ 1 [left] 30.8 = giá trị trên CAD",
@@ -20,9 +20,9 @@
   "detail": "16.300"
  },
  {
-  "check": "tờ 1 [left] 118.75 = giá trị trên CAD",
+  "check": "tờ 1 [left] 133.75 = giá trị trên CAD",
   "ok": true,
-  "detail": "118.750"
+  "detail": "133.750"
  },
  {
   "check": "tờ 1 [top] 32 = giá trị trên CAD",
@@ -77,7 +77,7 @@
  {
   "check": "kích thước bao = hộp bao chính xác của khối đặc",
   "ok": true,
-  "detail": "CAD [ 30.8   58.5  133.25], ghi [30.8, 58.5, 133.25]"
+  "detail": "CAD [ 30.8   58.5  148.25], ghi [30.8, 58.5, 148.25]"
  },
  {
   "check": "mỗi đặc tính trong bảng là một lỗ có thật trên khối đặc",
@@ -107,27 +107,27 @@
  {
   "check": "góc thứ nhất: hình bằng nằm dưới, hình cạnh nằm phải hình đứng, không chạm nhau",
   "ok": true,
-  "detail": "bằng y1 146 < đứng y0 188; cạnh x0 141 > đứng x1 89"
+  "detail": "bằng y1 139 < đứng y0 181; cạnh x0 141 > đứng x1 89"
  },
  {
   "check": "tờ 1 hình front: trong khung, không chạm khung tên",
   "ok": true,
-  "detail": "[60, 188, 89, 255]"
+  "detail": "[60, 181, 89, 255]"
  },
  {
   "check": "tờ 1 hình top: trong khung, không chạm khung tên",
   "ok": true,
-  "detail": "[60, 131, 89, 146]"
+  "detail": "[60, 123, 89, 139]"
  },
  {
   "check": "tờ 1 hình left: trong khung, không chạm khung tên",
   "ok": true,
-  "detail": "[141, 188, 157, 255]"
+  "detail": "[141, 181, 157, 255]"
  },
  {
   "check": "tờ 1 hình iso: trong khung, không chạm khung tên",
   "ok": true,
-  "detail": "[339, 70, 371, 136]"
+  "detail": "[339, 70, 371, 142]"
  },
  {
   "check": "tỉ lệ tờ 1 hình front là tỉ lệ ISO 5455",
@@ -157,22 +157,22 @@
  {
   "check": "tờ 2 hình A: trong khung, không chạm khung tên",
   "ok": true,
-  "detail": "[55, 192, 84, 259]"
+  "detail": "[55, 229, 67, 259]"
  },
  {
   "check": "tờ 2 hình B: trong khung, không chạm khung tên",
   "ok": true,
-  "detail": "[134, 192, 150, 259]"
+  "detail": "[117, 229, 123, 259]"
  },
  {
   "check": "tỉ lệ tờ 2 hình A là tỉ lệ ISO 5455",
   "ok": true,
-  "detail": "1:2"
+  "detail": "1:5"
  },
  {
   "check": "tỉ lệ tờ 2 hình B là tỉ lệ ISO 5455",
   "ok": true,
-  "detail": "1:2"
+  "detail": "1:5"
  },
  {
   "check": "tờ 2: chữ nằm trong khung",

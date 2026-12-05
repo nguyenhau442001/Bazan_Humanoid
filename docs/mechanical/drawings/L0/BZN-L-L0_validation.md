@@ -4,13 +4,13 @@ Sinh bởi `hardware/mechanical/drawings_parts.py L0`. Lỗi: **1**.
 
 | Kiểm tra | Kết quả | Chi tiết |
 | --- | --- | --- |
-| tờ 1 hình front: trong khung, không chạm khung tên | đạt | [55, 187, 68, 257] |
-| tờ 1 hình left: trong khung, không chạm khung tên | đạt | [157, 187, 176, 257] |
+| tờ 1 hình front: trong khung, không chạm khung tên | đạt | [55, 181, 68, 257] |
+| tờ 1 hình left: trong khung, không chạm khung tên | đạt | [157, 181, 176, 257] |
 | tỉ lệ tờ 1 hình front là tỉ lệ ISO 5455 | đạt | 1:5 |
 | tỉ lệ tờ 1 hình left là tỉ lệ ISO 5455 | đạt | 1:5 |
 | tờ 1: chữ nằm trong khung | đạt | ok |
 | tờ 1: chữ không chồng nhau | đạt | ok |
-| tờ 2 hình xiso: trong khung, không chạm khung tên | đạt | [149, 110, 171, 206] |
+| tờ 2 hình xiso: trong khung, không chạm khung tên | đạt | [149, 106, 171, 210] |
 | tờ 2: chữ nằm trong khung | đạt | ok |
 | tờ 2: chữ không chồng nhau | đạt | ok |
 | khung tên đủ trường | đạt | đủ |

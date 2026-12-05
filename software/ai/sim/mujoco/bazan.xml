@@ -28,16 +28,16 @@
           <geom size="0.0247 0.03015 0.039675" pos="0.00315 0.0086 -0.02748" type="box" contype="0" conaffinity="0" group="1" rgba="0.88 0.88 0.86 1" density="0"/>
           <geom size="0.0247 0.03015 0.039675" pos="0.00315 0.0086 -0.02748" type="box" contype="4" conaffinity="10" rgba="0.88 0.88 0.86 1"/>
           <body name="l_hip_pitch_link" pos="0 0 -0.0284">
-            <inertial pos="-0.00243 0.0013 -0.08007" quat="0.99834 0.050275 -0.0276801 -0.00486135" mass="0.11384" diaginertia="0.000103154 8.55507e-05 3.12339e-05"/>
+            <inertial pos="-0.0028 0.00098 -0.09173" quat="0.998452 0.046824 -0.0299667 0.00180168" mass="0.11905" diaginertia="0.00013719 0.00011808 3.36203e-05"/>
             <joint name="l_hip_pitch" range="-1.3963 0.6981" actuatorfrcrange="-1.961 1.961" armature="2e-05" damping="0.02" axis="0 1 0"/>
-            <geom size="0.0154 0.02925 0.066625" pos="-0.0009 0.0019 -0.05212" type="box" contype="0" conaffinity="0" group="1" rgba="0.88 0.88 0.86 1" density="0"/>
-            <geom size="0.0154 0.02925 0.066625" pos="-0.0009 0.0019 -0.05212" type="box" contype="4" conaffinity="10" rgba="0.88 0.88 0.86 1"/>
-            <body name="l_knee_link" pos="0 0 -0.1">
-              <inertial pos="0.00605 0.00562 -0.04964" quat="0.998076 0.0366241 0.0350117 0.0357287" mass="0.03129" diaginertia="5.04938e-05 3.47813e-05 2.05218e-05"/>
+            <geom size="0.0154 0.02925 0.074125" pos="-0.0009 0.0019 -0.05962" type="box" contype="0" conaffinity="0" group="1" rgba="0.88 0.88 0.86 1" density="0"/>
+            <geom size="0.0154 0.02925 0.074125" pos="-0.0009 0.0019 -0.05962" type="box" contype="4" conaffinity="10" rgba="0.88 0.88 0.86 1"/>
+            <body name="l_knee_link" pos="0 0 -0.115">
+              <inertial pos="0.00649 0.00523 -0.05688" quat="0.998511 0.0253334 0.0307451 0.0372698" mass="0.03756" diaginertia="6.76987e-05 4.94509e-05 2.40675e-05"/>
               <joint name="l_knee" range="0 2.0944" actuatorfrcrange="-2.157 2.157" armature="2e-05" damping="0.02" axis="0 1 0"/>
-              <geom size="0.0169 0.02925 0.066" pos="-0.0006 0.0019 -0.0515" type="box" contype="0" conaffinity="0" group="1" rgba="0.88 0.88 0.86 1" density="0"/>
-              <geom size="0.0169 0.02925 0.066" pos="-0.0006 0.0019 -0.0515" type="box" contype="4" conaffinity="10" rgba="0.88 0.88 0.86 1"/>
-              <body name="l_ankle_pitch_link" pos="0 0 -0.1">
+              <geom size="0.0169 0.02925 0.0735" pos="-0.0006 0.0019 -0.059" type="box" contype="0" conaffinity="0" group="1" rgba="0.88 0.88 0.86 1" density="0"/>
+              <geom size="0.0169 0.02925 0.0735" pos="-0.0006 0.0019 -0.059" type="box" contype="4" conaffinity="10" rgba="0.88 0.88 0.86 1"/>
+              <body name="l_ankle_pitch_link" pos="0 0 -0.115">
                 <inertial pos="0.00174 0.00667 -0.01047" quat="0.995653 0.0838275 -0.0402217 -0.00550767" mass="0.16812" diaginertia="0.000116831 0.000104232 4.05314e-05"/>
                 <joint name="l_ankle_pitch" range="-0.7854 0.7854" actuatorfrcrange="-1.961 1.961" armature="2e-05" damping="0.02" axis="0 1 0"/>
                 <geom size="0.0247 0.03015 0.040825" pos="0.00315 0.0086 -0.00207" type="box" contype="0" conaffinity="0" group="1" rgba="0.88 0.88 0.86 1" density="0"/>
@@ -65,16 +65,16 @@
           <geom size="0.0247 0.03015 0.039675" pos="0.00315 -0.0086 -0.02748" type="box" contype="0" conaffinity="0" group="1" rgba="0.88 0.88 0.86 1" density="0"/>
           <geom size="0.0247 0.03015 0.039675" pos="0.00315 -0.0086 -0.02748" type="box" contype="8" conaffinity="6" rgba="0.88 0.88 0.86 1"/>
           <body name="r_hip_pitch_link" pos="0 0 -0.0284">
-            <inertial pos="-0.00243 -0.0013 -0.08007" quat="0.99834 -0.050275 -0.0276801 0.00486135" mass="0.11384" diaginertia="0.000103154 8.55507e-05 3.12339e-05"/>
+            <inertial pos="-0.0028 -0.00098 -0.09173" quat="0.998452 -0.046824 -0.0299667 -0.00180168" mass="0.11905" diaginertia="0.00013719 0.00011808 3.36203e-05"/>
             <joint name="r_hip_pitch" range="-1.3963 0.6981" actuatorfrcrange="-1.961 1.961" armature="2e-05" damping="0.02" axis="0 1 0"/>
-            <geom size="0.0154 0.02925 0.066625" pos="-0.0009 -0.0019 -0.05212" type="box" contype="0" conaffinity="0" group="1" rgba="0.88 0.88 0.86 1" density="0"/>
-            <geom size="0.0154 0.02925 0.066625" pos="-0.0009 -0.0019 -0.05212" type="box" contype="8" conaffinity="6" rgba="0.88 0.88 0.86 1"/>
-            <body name="r_knee_link" pos="0 0 -0.1">
-              <inertial pos="0.00605 -0.00562 -0.04964" quat="0.998076 -0.0366241 0.0350117 -0.0357287" mass="0.03129" diaginertia="5.04938e-05 3.47813e-05 2.05218e-05"/>
+            <geom size="0.0154 0.02925 0.074125" pos="-0.0009 -0.0019 -0.05962" type="box" contype="0" conaffinity="0" group="1" rgba="0.88 0.88 0.86 1" density="0"/>
+            <geom size="0.0154 0.02925 0.074125" pos="-0.0009 -0.0019 -0.05962" type="box" contype="8" conaffinity="6" rgba="0.88 0.88 0.86 1"/>
+            <body name="r_knee_link" pos="0 0 -0.115">
+              <inertial pos="0.00649 -0.00523 -0.05688" quat="0.998511 -0.0253334 0.0307451 -0.0372698" mass="0.03756" diaginertia="6.76987e-05 4.94509e-05 2.40675e-05"/>
               <joint name="r_knee" range="0 2.0944" actuatorfrcrange="-2.157 2.157" armature="2e-05" damping="0.02" axis="0 1 0"/>
-              <geom size="0.0169 0.02925 0.066" pos="-0.0006 -0.0019 -0.0515" type="box" contype="0" conaffinity="0" group="1" rgba="0.88 0.88 0.86 1" density="0"/>
-              <geom size="0.0169 0.02925 0.066" pos="-0.0006 -0.0019 -0.0515" type="box" contype="8" conaffinity="6" rgba="0.88 0.88 0.86 1"/>
-              <body name="r_ankle_pitch_link" pos="0 0 -0.1">
+              <geom size="0.0169 0.02925 0.0735" pos="-0.0006 -0.0019 -0.059" type="box" contype="0" conaffinity="0" group="1" rgba="0.88 0.88 0.86 1" density="0"/>
+              <geom size="0.0169 0.02925 0.0735" pos="-0.0006 -0.0019 -0.059" type="box" contype="8" conaffinity="6" rgba="0.88 0.88 0.86 1"/>
+              <body name="r_ankle_pitch_link" pos="0 0 -0.115">
                 <inertial pos="0.00174 -0.00667 -0.01047" quat="0.995653 -0.0838275 -0.0402217 0.00550767" mass="0.16812" diaginertia="0.000116831 0.000104232 4.05314e-05"/>
                 <joint name="r_ankle_pitch" range="-0.7854 0.7854" actuatorfrcrange="-1.961 1.961" armature="2e-05" damping="0.02" axis="0 1 0"/>
                 <geom size="0.0247 0.03015 0.040825" pos="0.00315 -0.0086 -0.00207" type="box" contype="0" conaffinity="0" group="1" rgba="0.88 0.88 0.86 1" density="0"/>

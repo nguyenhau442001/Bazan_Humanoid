@@ -41,7 +41,7 @@ HIP_ROLL_UP = round(PB0 + PW + EAR_ROOM, 2)   # D2B: hip roll axis above the hip
 # D2B: ankle roll axis below the ankle-pitch axis. v4: the outboard roll pocket sits under the shin's horn-side
 # web, whose ring round the ankle axis is HORN_R + 3: keep the pocket a moving gap below that ring
 ANKLE_ROLL_DOWN = (max(HIP_ROLL_UP, round(LP.HORN_R + 3.0 + PW + hw.GAP_MOVING, 2)) if V4 else HIP_ROLL_UP)
-L1 = 100.0 if V4 else 48.0             # H -> knee (v3 48, chosen by check_mujoco: see docs/mechanical)
+L1 = 115.0 if V4 else 48.0             # H -> knee (v4 100 -> 115: longer, slimmer legs; v3 48)
 L2 = L1                                # knee -> A
 # roll servos: v3 hangs them inboard (-y); the DS3218 is too long for that (the two hip blocks would meet on the
 # centre line), so v4 turns both roll servos outboard

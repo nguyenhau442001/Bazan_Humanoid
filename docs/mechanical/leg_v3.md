@@ -13,9 +13,9 @@ the hip point H on the hip-pitch axis, x forward, y outboard, z up, leg straight
 | Leg width at the joints (caps flush) | 54.7 | 44.8 |
 | Hip roll axis above the hip pitch axis | 28.4 | 20.0 |
 | Ankle roll axis below the ankle pitch axis | 30.7 | 20.0 |
-| Hip → knee → ankle (L1, L2) | 100.0, 100.0 | 48.0, 48.0 |
+| Hip → knee → ankle (L1, L2) | 115.0, 115.0 | 48.0, 48.0 |
 | Ankle point A above the floor | 60.18 | 41.33 |
-| Hip point H above the floor | 260.18 | 137.33 |
+| Hip point H above the floor | 290.18 | 137.33 |
 | Hip yaw horn plate (underside) above H | 51.88 | 35.33 |
 | Pelvis floor (top of `hip_mount`) above H | 89.58 | 73.03 |
 | Leg centre lines | y = ±32.95 | ±28.0 |
@@ -54,13 +54,13 @@ Printed parts:
 | `foot` | PLA | 21.1 | 26.2 | sole plate down; uprights vertical | [drawing](drawings/foot.png) |
 | `sole` | TPU 95A | 16.2 | 19.6 | flat, 3 walls, 30 % gyroid | [drawing](drawings/sole.png) |
 | `ankle_block` | PLA | 33.6 | 41.7 | as the hip block: −y face down | [drawing](drawings/ankle_block.png) |
-| `shin` | PLA | 25.2 | 31.3 | lying on its −y side: all four plate holes print round | [drawing](drawings/shin.png) |
-| `thigh` | PLA | 41.4 | 51.3 | lying on its −y side (idler plate down): both bearing seats print as round holes | [drawing](drawings/thigh.png) |
+| `shin` | PLA | 30.3 | 37.6 | lying on its −y side: all four plate holes print round | [drawing](drawings/shin.png) |
+| `thigh` | PLA | 45.9 | 56.9 | lying on its −y side (idler plate down): both bearing seats print as round holes | [drawing](drawings/thigh.png) |
 | `hip_block` | PLA | 31.8 | 39.4 | idler wall of the hip pitch pocket (−y face) down; no supports inside the pockets | [drawing](drawings/hip_block.png) |
 | `yaw_bracket` | PLA | 15.7 | 19.5 | top plate down on the bed; supports only under the roll horn recess | [drawing](drawings/yaw_bracket.png) |
 | `thrust_ring` | PLA | 3.9 | 4.8 | thrust face down on the bed (smooth face against the yaw bracket) | [drawing](drawings/thrust_ring.png) |
 | `hip_mount` | PLA | 10.5 | 13.0 | top flange down on the bed: the yaw pocket opens upward, no supports | [drawing](drawings/hip_mount.png) |
-| **Total** | | 199.3 | **246.7** | upper bound: printed at 4 walls, 40 % infill they come out about 30 % lighter | |
+| **Total** | | 208.9 | **258.5** | upper bound: printed at 4 walls, 40 % infill they come out about 30 % lighter | |
 
 Bought parts (servos: 4 × DS3218, 1 × DS3225 and the hip-yaw MG90S, which sits in `hip_mount`):
 
@@ -137,10 +137,10 @@ is for checking a print and for pressing the inserts in the right place.
 
 | # | Hole | Ø | Depth | Position (x, y, z) | Direction | For |
 | --- | --- | --- | --- | --- | --- | --- |
-| H1 | `ankle_pitch.access` | 5.20 | through | (+0.0, +31.1, -100.0) | −y | horn centre screw (comes with the servo) |
-| H2 | `ankle_pitch.bearing` | 6.05 | 4.8 | (+0.0, -26.4, -100.0) | +y | MR63ZZ + W3 + M3x10 button head (idler) |
-| H3 | `ankle_pitch.horn1` | 1.60 | 2.4 | (-9.0, +28.4, -100.0) | +y | ST2x3 through the horn (plate to horn) |
-| H4 | `ankle_pitch.horn2` | 1.60 | 2.4 | (+9.0, +28.4, -100.0) | +y | ST2x3 through the horn (plate to horn) |
+| H1 | `ankle_pitch.access` | 5.20 | through | (+0.0, +31.1, -115.0) | −y | horn centre screw (comes with the servo) |
+| H2 | `ankle_pitch.bearing` | 6.05 | 4.8 | (+0.0, -26.4, -115.0) | +y | MR63ZZ + W3 + M3x10 button head (idler) |
+| H3 | `ankle_pitch.horn1` | 1.60 | 2.4 | (-9.0, +28.4, -115.0) | +y | ST2x3 through the horn (plate to horn) |
+| H4 | `ankle_pitch.horn2` | 1.60 | 2.4 | (+9.0, +28.4, -115.0) | +y | ST2x3 through the horn (plate to horn) |
 | H5 | `knee.access` | 5.20 | through | (+0.0, +31.1, +0.0) | −y | horn centre screw (comes with the servo) |
 | H6 | `knee.bearing` | 6.05 | 4.8 | (+0.0, -26.4, +0.0) | +y | MR63ZZ + W3 + M3x10 button head (idler) |
 | H7 | `knee.horn1` | 1.60 | 2.4 | (-9.0, +28.4, +0.0) | +y | ST2x3 through the horn (plate to horn) |
@@ -156,11 +156,11 @@ is for checking a print and for pressing the inserts in the right place.
 | H2 | `hip_pitch.bearing` | 6.05 | 4.8 | (+0.0, -26.4, +0.0) | +y | MR63ZZ + W3 + M3x10 button head (idler) |
 | H3 | `hip_pitch.horn1` | 1.60 | 2.4 | (+9.0, +28.4, +0.0) | +y | ST2x3 through the horn (plate to horn) |
 | H4 | `hip_pitch.horn2` | 1.60 | 2.4 | (-9.0, +28.4, +0.0) | +y | ST2x3 through the horn (plate to horn) |
-| H5 | `knee.ear1` | 4.00 | 3.6 | (-5.0, +14.8, -114.8) | −y | INS-M3 + M3x8 (servo ear) |
-| H6 | `knee.ear2` | 4.00 | 3.6 | (+5.0, +14.8, -114.8) | −y | INS-M3 + M3x8 (servo ear) |
-| H7 | `knee.ear3` | 4.00 | 3.6 | (-5.0, +14.8, -65.2) | −y | INS-M3 + M3x8 (servo ear) |
-| H8 | `knee.ear4` | 4.00 | 3.6 | (+5.0, +14.8, -65.2) | −y | INS-M3 + M3x8 (servo ear) |
-| H9 | `knee.idler_insert` | 4.00 | 3.3 | (+0.0, -16.4, -100.0) | +y | INS-M3 + spacer tube Ø4×0.45 L5.1 + M3x10 (idler pivot) |
+| H5 | `knee.ear1` | 4.00 | 3.6 | (-5.0, +14.8, -129.8) | −y | INS-M3 + M3x8 (servo ear) |
+| H6 | `knee.ear2` | 4.00 | 3.6 | (+5.0, +14.8, -129.8) | −y | INS-M3 + M3x8 (servo ear) |
+| H7 | `knee.ear3` | 4.00 | 3.6 | (-5.0, +14.8, -80.2) | −y | INS-M3 + M3x8 (servo ear) |
+| H8 | `knee.ear4` | 4.00 | 3.6 | (+5.0, +14.8, -80.2) | −y | INS-M3 + M3x8 (servo ear) |
+| H9 | `knee.idler_insert` | 4.00 | 3.3 | (+0.0, -16.4, -115.0) | +y | INS-M3 + spacer tube Ø4×0.45 L5.1 + M3x10 (idler pivot) |
 
 ### `hip_block` · origin: hip point H (hip pitch axis)
 
@@ -307,9 +307,9 @@ up behind `hip_mount` and into the torso through the slot in the pelvis plate. L
 
 | Servo | Run (mm) | Joints crossed | Lead needed (mm) | Stock lead about 250 mm (MEASURE) |
 | --- | --- | --- | --- | --- |
-| ankle_roll | 318 | 5 | 548 | add a 200 mm extension |
-| ankle_pitch | 310 | 5 | 540 | add a 200 mm extension |
-| knee | 147 | 3 | 317 | add a 100 mm extension |
+| ankle_roll | 348 | 5 | 578 | add a 200 mm extension |
+| ankle_pitch | 340 | 5 | 570 | add a 200 mm extension |
+| knee | 161 | 3 | 331 | add a 100 mm extension |
 | hip_pitch | 109 | 2 | 249 | add a 100 mm extension |
 | hip_roll | 78 | 2 | 218 | fits |
 
