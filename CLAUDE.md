@@ -93,3 +93,17 @@ and the robot node both import it. Every entry maps to a BOM sensor:
 - **Language:** Commit messages **MUST ALWAYS** be in **English**.
 - **Format:** Conventional Commits: `<type>(<optional-scope>): <description>`.
   - Allowed types: `feat`, `fix`, `docs`, `ci`, `chore`, `test`, `refactor`.
+
+---
+
+## 🧰 5. External Tools (reviewed, pinned)
+
+- **MuJoCo MCP** (`.mcp.json` → `mujoco`, Rongxuan-Zhou/mujoco-mcp-server pinned to commit `ce9bed8`, run with
+  `mcp<2` because the upstream server does not run on the MCP SDK 2.x). Load the CAD twin with
+  `sim_load(xml_path=<abs path>/software/ai/sim/mujoco/bazan.xml)`, then step, inspect, render and analyse it.
+  It is for exploring; numbers that land in the repo still come from `check_mujoco.py` and the generators.
+- **step.parts skill** (`.claude/skills/step-parts`, vendored byte-identical from earthtojake/text-to-cad v0.10.4,
+  MIT; upstream later dropped it in favour of the step.parts service). Search the catalog before modelling a
+  bought part (servos, boards, bearings, screws), and save STEP files with
+  `--out-dir hardware/mechanical/cots`. A downloaded STEP is a reference for fit checks; the parametric CAD stays
+  the single source of truth, and the BOM follows the CAD.

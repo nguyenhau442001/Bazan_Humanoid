@@ -1,0 +1,4 @@
+[flake8]
+# vendored upstream (earthtojake/text-to-cad v0.10.4), kept byte-identical
+per-file-ignores =
+    .claude/skills/step-parts/scripts/download_step_part.py: E501

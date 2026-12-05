@@ -2,7 +2,23 @@
   "mcpServers": {
     "gemini": {
       "command": "uv",
-      "args": ["run", "--script", "tools/gemini_mcp/gemini_mcp.py"]
+      "args": [
+        "run",
+        "--script",
+        "tools/gemini_mcp/gemini_mcp.py"
+      ]
+    },
+    "mujoco": {
+      "command": "uvx",
+      "args": [
+        "--python",
+        "3.12",
+        "--with",
+        "mcp<2",
+        "--from",
+        "git+https://github.com/Rongxuan-Zhou/mujoco-mcp-server@ce9bed80ec3698d7b778230abc21f2228a3ce94b",
+        "mujoco-mcp"
+      ]
     }
   }
 }
