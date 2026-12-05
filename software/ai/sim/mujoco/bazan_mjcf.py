@@ -27,7 +27,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--check", action="store_true", help="compare with the committed bazan.xml instead of writing")
     args = ap.parse_args()
-    xml = mm.cad_mjcf()
+    xml = mm.cad_mjcf(modelfiledir=HERE)
     if args.check:
         if not OUT.exists() or OUT.read_text() != xml:
             print(f"{OUT.relative_to(REPO)} is stale: run python3 sim/mujoco/bazan_mjcf.py")

@@ -17,6 +17,7 @@ import math
 import os
 import sys
 import xml.etree.ElementTree as ET
+from pathlib import Path
 
 import mujoco
 import numpy as np
@@ -87,7 +88,9 @@ def build_mjcf(urdf_text, resolve_mesh, kp=KP, kv=KV, armature=ARMATURE, timeste
         side = g.parent.name[0] if g.parent.name[2:-5] in LEG_LINKS else None
         if g.group != 0:                                   # visual
             g.contype = g.conaffinity = 0
-        elif side:                                         # a leg meets the floor and the other leg
+            continue
+        g.group = 3                                        # collision boxes: hidden unless group 3 is shown
+        if side:                                         # a leg meets the floor and the other leg
             g.contype, g.conaffinity = (LEFT, FLOOR | RIGHT) if side == "l" else (RIGHT, FLOOR | LEFT)
         else:
             g.contype, g.conaffinity = ROBOT, FLOOR
@@ -121,9 +124,17 @@ def build_mjcf(urdf_text, resolve_mesh, kp=KP, kv=KV, armature=ARMATURE, timeste
     return spec.to_xml()
 
 
-def cad_mjcf(kp=KP, kv=KV, armature=ARMATURE, timestep=TIMESTEP):
-    """MJCF string of the robot: bazan_cad.urdf, the twin generated from the CAD."""
-    return build_mjcf(CAD_URDF.read_text(), lambda f: f, kp, kv, armature, timestep)
+def cad_mjcf(kp=KP, kv=KV, armature=ARMATURE, timestep=TIMESTEP, modelfiledir=None):
+    """MJCF string of the robot: bazan_cad.urdf, the twin generated from the CAD. Its visual meshes
+    (package://humanoid_description/meshes/...) resolve next to the URDF, relative to modelfiledir when given (an
+    MJCF that is saved there)."""
+    share = Path(CAD_URDF).resolve().parents[1]
+
+    def resolve(f):
+        pre = "package://humanoid_description/"
+        p = str(share / f[len(pre):]) if f.startswith(pre) else f
+        return os.path.relpath(p, modelfiledir) if modelfiledir else p
+    return build_mjcf(Path(CAD_URDF).read_text(), resolve, kp, kv, armature, timestep, modelfiledir=modelfiledir)
 
 
 def foot_forces(model, data):
