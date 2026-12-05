@@ -100,3 +100,17 @@ def test_demo_walks_and_turns(mjcf):
     planned = (gait.WALK_STEPS - 1.5) * gait.STEP                       # both feet end 6.5 strides ahead
     assert abs(xyz[0] - planned) < 0.025 and abs(heading - 60) < 6
     assert math.degrees(worst) < math.degrees(gait.LEAN) + 6, "only the planned pelvis roll, plus servo sag"
+
+
+@pytest.mark.parametrize("clip", ["wave", "arms_up", "reach"])
+def test_imitation_keeps_bazan_up(clip):
+    """The webcam imitation chain (pose_retarget on synthetic MediaPipe clips) on the physics model: the robot stays
+    up and the arm and neck servos stay below 80 % of stall on ordinary movements (waving: elbow about 60 %)."""
+    if mm is None:
+        pytest.skip("MuJoCo not installed")
+    sys.path.insert(0, str(REPO / "software" / "ai" / "sim" / "mujoco"))
+    import check_imitation
+    r = check_imitation.run(clip)
+    assert r["fell"] is None and r["tilt"] < 5.0
+    upper = ("shoulder", "elbow", "neck", "head")
+    assert max(v for j, v in r["p99"].items() if any(k in j for k in upper)) < 0.8

@@ -3,7 +3,6 @@ robot's own joint conventions must give the same joint angles back, under any ca
 
     python3 -m pytest software/ros2/src/humanoid_perception/test/test_pose_retarget.py
 """
-import math
 import sys
 from pathlib import Path
 
@@ -13,46 +12,10 @@ import pytest
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "scripts"))
 import pose_retarget as pr  # noqa: E402
+from pose_clips import Rx, Ry, Rz, person  # noqa: E402,F401
 
 URDF = HERE.parents[1] / "humanoid_description" / "urdf" / "bazan_cad.urdf"
 LIMITS = pr.load_limits(URDF.read_text())
-
-
-def Rx(a):
-    c, s = math.cos(a), math.sin(a)
-    return np.array([[1, 0, 0], [0, c, -s], [0, s, c]])
-
-
-def Ry(a):
-    c, s = math.cos(a), math.sin(a)
-    return np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]])
-
-
-def Rz(a):
-    c, s = math.cos(a), math.sin(a)
-    return np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]])
-
-
-DOWN = np.array([0.0, 0.0, -1.0])
-
-
-def person(arms=None, head=(0.0, 0.0), cam=np.eye(3), offset=np.zeros(3)):
-    """33 landmarks of a person whose arms and head follow the robot conventions, seen by a camera at pose cam.
-
-    arms: {"l"/"r": (pitch, roll, elbow)} with the person's own sides; head: (yaw, pitch)."""
-    arms = arms or {}
-    lm = np.zeros((pr.N_LANDMARKS, 3))
-    lm[pr.L_HIP], lm[pr.R_HIP] = (0, 0.10, 0), (0, -0.10, 0)
-    for side, (sh, el, wr), y in (("l", (pr.L_SHOULDER, pr.L_ELBOW, pr.L_WRIST), 0.18),
-                                  ("r", (pr.R_SHOULDER, pr.R_ELBOW, pr.R_WRIST), -0.18)):
-        p, r, e = arms.get(side, (0.0, 0.0, 0.0))
-        lm[sh] = (0, y, 0.50)
-        lm[el] = lm[sh] + 0.28 * (Ry(p) @ Rx(r) @ DOWN)
-        lm[wr] = lm[el] + 0.25 * (Ry(p) @ Rx(r) @ Ry(e) @ DOWN)
-    yaw, pitch = head
-    lm[pr.L_EAR], lm[pr.R_EAR] = (0, 0.07, 0.70), (0, -0.07, 0.70)
-    lm[pr.NOSE] = np.array([0, 0, 0.70]) + 0.10 * (Rz(yaw) @ Ry(pitch) @ np.array([1.0, 0, 0]))
-    return (cam @ lm.T).T + offset
 
 
 def random_rotation(rng):
@@ -127,6 +90,16 @@ def test_retargeter_clamps_and_limits_speed():
             assert abs(q[j] - prev[j]) <= 0.5 * vel * dt + 1e-9
         prev = q
     assert q["head_pitch"] == pytest.approx(LIMITS["head_pitch"][1], abs=1e-3)   # settles on the limit
+
+
+def test_clips_retarget_within_limits():
+    import pose_clips
+    rt = pr.Retargeter(LIMITS)
+    fr = pose_clips.frames("all")
+    assert len(fr) == int(sum(30 * d for d, _ in pose_clips.CLIPS.values()))
+    for t, lm, vis in fr:
+        q = rt.update(lm, vis, t)
+    assert all(LIMITS[j][0] <= q[j] <= LIMITS[j][1] for j in pr.UPPER_JOINTS)
 
 
 def test_one_euro_converges_and_smooths():
