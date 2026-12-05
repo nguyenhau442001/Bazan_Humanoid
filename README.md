@@ -592,6 +592,14 @@ ros2 launch humanoid_description bazan_mujoco.launch.py gait:=true
 
 # 3. Interactive Web Dashboard:
 open docs/index.html   # or visit https://nguyenhau442001.github.io/Synapse_Humanoid/
+
+# 4. Webcam pose imitation in RViz2 (arms + head copy you; MediaPipe Pose, macOS native for camera access):
+python -m pip install mediapipe opencv-python
+colcon --log-base .mac/log build --build-base .mac/build --install-base .mac/install --symlink-install \
+  --packages-up-to humanoid_perception \
+  --cmake-args -DPython3_EXECUTABLE="$CONDA_PREFIX/bin/python" -DPython3_FIND_STRATEGY=LOCATION
+source .mac/install/setup.zsh
+ros2 launch humanoid_perception bazan_imitation.launch.py   # mirror:=false, camera:=1, preview:=false
 ```
 *For detailed macOS / Ubuntu VM installation, see [Getting Started & Simulation Guide](docs/getting_started.md).*
 
