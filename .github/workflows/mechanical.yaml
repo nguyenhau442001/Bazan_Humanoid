@@ -50,6 +50,11 @@ jobs:
       - name: The demo walks, turns and waves on the CAD robot in MuJoCo
         run: python software/ai/sim/mujoco/check_mujoco.py --no-write
 
+      - name: HAU-01 model (hau01.xml) matches its spec and holds its poses
+        run: |
+          python software/ai/sim/mujoco/hau01_mjcf.py --check
+          python software/ai/sim/mujoco/check_hau01.py
+
       - name: N3 drawing matches the CAD (dimensions, features, layout)
         working-directory: hardware/mechanical
         run: python drawings.py N3 --check
