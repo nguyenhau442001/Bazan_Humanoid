@@ -18,14 +18,21 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import hau01_mjcf as spec  # noqa: E402
+import hau01_mjcf  # noqa: E402
+import hau01b_mjcf  # noqa: E402
 
-RATED = {f"{s}_{n}_joint": spec.ACT[a][0] for s in "lr" for n, *_, a in spec.LEG + spec.ARM}
-RATED.update({f"{n}_joint": spec.ACT[a][0] for n, *_, a in spec.BODY})
+SPECS = {"a": hau01_mjcf, "b": hau01b_mjcf}          # Rev.A (A+ look) and Rev.B (athletic)
+spec = hau01_mjcf
 
 
-def load():
-    return mujoco.MjModel.from_xml_path(str(spec.OUT))
+def rated_torque(sp):
+    r = {f"{s}_{n}_joint": sp.ACT[a][0] for s in "lr" for n, *_, a in sp.LEG + sp.ARM}
+    r.update({f"{n}_joint": sp.ACT[a][0] for n, *_, a in sp.BODY})
+    return r
+
+
+def load(sp=None):
+    return mujoco.MjModel.from_xml_path(str((sp or spec).OUT))
 
 
 def pose(model, squat_deg):
@@ -63,8 +70,25 @@ def settle(model, targets, seconds):
     return data, np.mean(forces, axis=0), tilt
 
 
-def run(squat_deg=60.0, seconds=3.0, verbose=True):
-    model = load()
+def support(model, d):
+    """Static stability: CoM ground projection against the support rectangle of both feet (margin to its nearest
+    edge, mm) and the sideways shift the CoM needs to sit over one foot's centre (mm)."""
+    com = d.subtree_com[model.body("pelvis").id][:2]
+    corners = []
+    for s in "lr":
+        gid = model.geom(f"{s}_foot").id
+        c, half, rot = d.geom_xpos[gid], model.geom_size[gid], d.geom_xmat[gid].reshape(3, 3)
+        corners += [c[:2] + (rot @ np.array([sx * half[0], sy * half[1], 0]))[:2] for sx in (-1, 1) for sy in (-1, 1)]
+    lo, hi = np.min(corners, axis=0), np.max(corners, axis=0)
+    margin = min(com[0] - lo[0], hi[0] - com[0], com[1] - lo[1], hi[1] - com[1])
+    shift = abs(com[1] - d.geom_xpos[model.geom("l_foot").id][1])
+    return 1000 * margin, 1000 * shift
+
+
+def run(squat_deg=60.0, seconds=3.0, verbose=True, sp=None):
+    sp = sp or spec
+    model = load(sp)
+    RATED = rated_torque(sp)
     mass = float(model.body_subtreemass[model.body("pelvis").id])
     data = mujoco.MjData(model)
     mujoco.mj_forward(model, data)
@@ -75,14 +99,16 @@ def run(squat_deg=60.0, seconds=3.0, verbose=True):
         names = [model.actuator(i).name for i in range(model.nu)]
         peak = np.abs(model.actuator_forcerange[:, 1])
         rated = np.array([RATED[n] for n in names])
-        result["poses"][label] = {"tilt": tilt, "pelvis_z": float(d.qpos[2]),
+        margin, shift = support(model, d)
+        result["poses"][label] = {"tilt": tilt, "pelvis_z": float(d.qpos[2]), "margin": margin, "shift": shift,
                                   "torque": dict(zip(names, force)),
                                   "rated": dict(zip(names, force / rated)),
                                   "peak": dict(zip(names, force / peak))}
     if verbose:
-        print(f"HAU-01: mass {mass:.1f} kg, height {height:.3f} m")
+        print(f"{sp.OUT.stem.upper()}: mass {mass:.1f} kg, height {height:.3f} m")
         for label, r in result["poses"].items():
-            print(f"\n{label}: pelvis {r['pelvis_z']:.3f} m, tilt {r['tilt']:.1f} deg")
+            print(f"\n{label}: pelvis {r['pelvis_z']:.3f} m, tilt {r['tilt']:.1f} deg, CoM {r['margin']:.0f} mm inside "
+                  f"the support area, {r['shift']:.0f} mm from one foot's centre")
             print(f"  {'joint':24s} {'Nm':>7s} {'/rated':>7s} {'/peak':>7s}")
             for n in sorted(r["torque"], key=lambda n: -r["rated"][n])[:8]:
                 print(f"  {n:24s} {r['torque'][n]:7.1f} {r['rated'][n]:7.2f} {r['peak'][n]:7.2f}")
@@ -100,8 +126,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--squat", type=float, default=60.0, help="knee bend of the squat, deg")
     ap.add_argument("--seconds", type=float, default=3.0)
+    ap.add_argument("--rev", choices=sorted(SPECS), default="a", help="a: Rev.A (A+), b: Rev.B (athletic)")
     a = ap.parse_args()
-    return 1 if failed(run(a.squat, a.seconds)) else 0
+    return 1 if failed(run(a.squat, a.seconds, sp=SPECS[a.rev])) else 0
 
 
 if __name__ == "__main__":
