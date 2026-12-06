@@ -36,3 +36,19 @@ def test_size_mass_and_static_poses():
         assert pose["tilt"] < 10.0
         assert max(pose["peak"].values()) < 0.6        # holding a pose stays well inside the peak torque
     assert max(r["poses"]["stand"]["rated"].values()) < 0.5
+
+
+@needs_mujoco
+def test_revb_up_to_date_and_holds_squat():
+    from hau01b_mjcf import OUT, mjcf
+    assert OUT.read_text() == mjcf()
+    r = check.run(squat_deg=90.0, seconds=2.0, verbose=False, sp=check.SPECS["b"])
+    assert abs(r["height"] - 1.74) < 0.005
+    assert max(r["poses"]["squat"]["rated"].values()) < 1.0      # the 2:1 knee holds a 90 deg squat within rating
+
+
+@needs_mujoco
+def test_revb_shell_clears_every_pose():
+    import clearance_hau01 as clearance
+    worst = clearance.run(check.SPECS["b"], verbose=False)
+    assert all(v <= 2.0 for new in worst.values() for v in new.values())
