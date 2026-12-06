@@ -1,7 +1,7 @@
-"""HAU-01 (the 1.74 m simulation-only humanoid) in MuJoCo: the model is up to date with its spec, has the target
+"""HOU-01 (the 1.74 m simulation-only humanoid) in MuJoCo: the model is up to date with its spec, has the target
 size and mass, and the assumed actuators hold it standing and in a squat. Skipped where MuJoCo is missing.
 
-    python3 -m pytest software/ros2/src/humanoid_control/test/test_hau01_mujoco.py
+    python3 -m pytest software/ros2/src/humanoid_control/test/test_hou01_mujoco.py
 """
 import sys
 from pathlib import Path
@@ -14,8 +14,8 @@ while REPO.parent != REPO and not (REPO / ".git").exists() and not (REPO / "AGEN
     REPO = REPO.parent
 sys.path.insert(0, str(REPO / "software" / "ai" / "sim" / "mujoco"))
 try:
-    import check_hau01 as check
-    import hau01_mjcf as spec
+    import check_hou01 as check
+    import hou01_mjcf as spec
 except ImportError:
     check = spec = None
 
@@ -40,7 +40,7 @@ def test_size_mass_and_static_poses():
 
 @needs_mujoco
 def test_revb_up_to_date_and_holds_squat():
-    from hau01b_mjcf import OUT, mjcf
+    from hou01b_mjcf import OUT, mjcf
     assert OUT.read_text() == mjcf()
     r = check.run(squat_deg=90.0, seconds=2.0, verbose=False, sp=check.SPECS["b"])
     assert abs(r["height"] - 1.74) < 0.005
@@ -49,6 +49,6 @@ def test_revb_up_to_date_and_holds_squat():
 
 @needs_mujoco
 def test_revb_shell_clears_every_pose():
-    import clearance_hau01 as clearance
+    import clearance_hou01 as clearance
     worst = clearance.run(check.SPECS["b"], verbose=False)
     assert all(v <= 2.0 for new in worst.values() for v in new.values())

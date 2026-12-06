@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Check HAU-01 (hau01.xml) in MuJoCo physics: mass, height, and whether the assumed actuators hold the robot
+"""Check HOU-01 (hou01.xml) in MuJoCo physics: mass, height, and whether the assumed actuators hold the robot
 standing and in a squat. Each pose is held for a few seconds by the joint position servos; the report gives, per
 joint, the mean torque against the actuator's rated (continuous) and peak torque.
 
-    python3 sim/mujoco/check_hau01.py
-    python3 sim/mujoco/check_hau01.py --squat 60
+    python3 sim/mujoco/check_hou01.py
+    python3 sim/mujoco/check_hou01.py --squat 60
 
 Exit code 1 if the robot falls or a joint needs more than its peak torque.
 """
@@ -18,11 +18,11 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import hau01_mjcf  # noqa: E402
-import hau01b_mjcf  # noqa: E402
+import hou01_mjcf  # noqa: E402
+import hou01b_mjcf  # noqa: E402
 
-SPECS = {"a": hau01_mjcf, "b": hau01b_mjcf}          # Rev.A (A+ look) and Rev.B (athletic)
-spec = hau01_mjcf
+SPECS = {"a": hou01_mjcf, "b": hou01b_mjcf}          # Rev.A (A+ look) and Rev.B (athletic)
+spec = hou01_mjcf
 
 
 def rated_torque(sp):

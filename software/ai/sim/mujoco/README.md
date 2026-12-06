@@ -60,21 +60,21 @@ The same open-loop trajectory was also run against servo and floor variations (n
 There is no feedback in this gait. Measure deadband, stiffness and stall on the P0 bench before trusting it on the
 real robot, and keep a TPU sole for friction.
 
-## HAU-01, the human-size model (simulation only)
+## HOU-01, the human-size model (simulation only)
 
-`hau01_mjcf.py` holds the spec of HAU-01 (1.74 m, about 48 kg, 23 joints) and writes `hau01.xml`: segment heights of a
+`hou01_mjcf.py` holds the spec of HOU-01 (1.74 m, about 48 kg, 23 joints) and writes `hou01.xml`: segment heights of a
 1.74 m adult, a mass budget per link and actuators assumed from the RobStride datasheets (RS04 at hip roll and pitch,
 knee and waist, RS03 at hip yaw, ankle and shoulder, RS02 at the arm and neck). There is no CAD for it yet.
 
 ```zsh
-python3 sim/mujoco/hau01_mjcf.py            # regenerate hau01.xml (--check in CI)
-python3 sim/mujoco/check_hau01.py           # mass, height, stand and squat torques against rated and peak
+python3 sim/mujoco/hou01_mjcf.py            # regenerate hou01.xml (--check in CI)
+python3 sim/mujoco/check_hou01.py           # mass, height, stand and squat torques against rated and peak
 ```
 
-`check_hau01.py` today: 47.5 kg, 1.740 m. Standing (knees 10°) every joint stays under 20 % of its rated torque. In a
+`check_hou01.py` today: 47.5 kg, 1.740 m. Standing (knees 10°) every joint stays under 20 % of its rated torque. In a
 60° squat the knees need 44 Nm, 1.09 × the RS04 rated torque and 0.36 × its peak: the knee is the joint to watch.
 
-Rev.B (`hau01b_mjcf.py`, `hau01b.xml`) is the athletic redesign at the same height: 7.4 heads, 478 mm shoulders, a 2:1
-knee linkage, a modular shell that clears 18 test poses (`clearance_hau01.py --rev b`). See
-`docs/engineering/hau01_revb.md`. `check_hau01.py --rev b` and `render_hau01.py --rev b` work on it.
+Rev.B (`hou01b_mjcf.py`, `hou01b.xml`) is the athletic redesign at the same height: 7.4 heads, 478 mm shoulders, a 2:1
+knee linkage, a modular shell that clears 18 test poses (`clearance_hou01.py --rev b`). See
+`docs/engineering/hou01_revb.md`. `check_hou01.py --rev b` and `render_hou01.py --rev b` work on it.
 
