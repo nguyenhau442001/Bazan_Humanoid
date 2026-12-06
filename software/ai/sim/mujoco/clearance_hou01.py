@@ -16,6 +16,7 @@ import sys
 from pathlib import Path
 
 import mujoco
+import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -96,12 +97,67 @@ def run(sp, limit=2.0, verbose=True):
     return worst
 
 
+def random_poses(sp, n, limit=2.0, seed=0):
+    """Joint angles drawn uniformly inside every joint's limits; returns the share of poses with a shell contact
+    deeper than limit and the body pairs that collide most often."""
+    m = model(sp)
+    d = mujoco.MjData(m)
+    nested = contacts(m, d, STAND)
+    rng = np.random.default_rng(seed)
+    joints = [j for j in range(m.njnt) if m.jnt_type[j] == mujoco.mjtJoint.mjJNT_HINGE]
+    hits, pairs = 0, {}
+    for _ in range(n):
+        pose = {m.joint(j).name: rng.uniform(*m.jnt_range[j]) for j in joints}
+        new = {k: v - nested.get(k, 0.0) for k, v in contacts(m, d, pose).items()}
+        bad = [k for k, v in new.items() if v > limit]
+        hits += bool(bad)
+        for k in bad:
+            pairs[k] = pairs.get(k, 0) + 1
+    return hits / n, sorted(pairs.items(), key=lambda kv: -kv[1])
+
+
+def joint_sweep(sp, limit=2.0, steps=61):
+    """Each joint alone, from the standing pose, across its full range: the part of the range the shell leaves
+    free (contiguous, around the standing angle), in degrees."""
+    m = model(sp)
+    d = mujoco.MjData(m)
+    nested = contacts(m, d, STAND)
+    out = {}
+    for j in range(m.njnt):
+        if m.jnt_type[j] != mujoco.mjtJoint.mjJNT_HINGE or m.joint(j).name.startswith("r_"):
+            continue
+        name = m.joint(j).name
+        lo, hi = m.jnt_range[j]
+        q0 = min(max(STAND.get(name, 0.0), lo), hi)
+        free = [q0, q0]
+        for end, step in ((1, (hi - q0) / steps), (0, (lo - q0) / steps)):
+            for k in range(1, steps + 1):
+                q = q0 + k * step
+                new = {kk: v - nested.get(kk, 0.0) for kk, v in contacts(m, d, {**STAND, name: q}).items()}
+                if any(v > limit for v in new.values()):
+                    break
+                free[end] = q
+        out[name] = (math.degrees(lo), math.degrees(hi), math.degrees(free[0]), math.degrees(free[1]))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--rev", choices=sorted(SPECS), default="b")
     ap.add_argument("--limit", type=float, default=2.0, help="allowed penetration, mm")
+    ap.add_argument("--sweep", action="store_true", help="also sweep each joint alone across its range")
+    ap.add_argument("--random", type=int, default=0, help="also test this many random poses inside the limits")
     a = ap.parse_args()
     worst = run(SPECS[a.rev], a.limit)
+    if a.sweep:
+        print("joint sweeps (limit, then shell-free range, deg):")
+        for n, (lo, hi, flo, fhi) in joint_sweep(SPECS[a.rev], a.limit).items():
+            mark = "" if (abs(flo - lo) < 4 and abs(fhi - hi) < 4) else "   <- shell blocks part of the range"
+            print(f"  {n:24s} {lo:6.0f} {hi:6.0f}   {flo:6.0f} {fhi:6.0f}{mark}")
+    if a.random:
+        share, pairs = random_poses(SPECS[a.rev], a.random, a.limit)
+        print(f"random poses: {100 * share:.0f} % of {a.random} collide; most often: "
+              + ", ".join(f"{x}/{y} {100 * c / a.random:.0f} %" for (x, y), c in pairs[:6]))
     return 1 if any(v > a.limit for new in worst.values() for v in new.values()) else 0
 
 
