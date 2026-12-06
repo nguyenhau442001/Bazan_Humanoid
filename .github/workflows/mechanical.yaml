@@ -54,6 +54,9 @@ jobs:
         run: |
           python software/ai/sim/mujoco/hau01_mjcf.py --check
           python software/ai/sim/mujoco/check_hau01.py
+          python software/ai/sim/mujoco/hau01b_mjcf.py --check
+          python software/ai/sim/mujoco/check_hau01.py --rev b --squat 90
+          python software/ai/sim/mujoco/clearance_hau01.py --rev b
 
       - name: N3 drawing matches the CAD (dimensions, features, layout)
         working-directory: hardware/mechanical
