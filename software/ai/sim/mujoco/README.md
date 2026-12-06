@@ -74,3 +74,7 @@ python3 sim/mujoco/check_hau01.py           # mass, height, stand and squat torq
 `check_hau01.py` today: 47.5 kg, 1.740 m. Standing (knees 10°) every joint stays under 20 % of its rated torque. In a
 60° squat the knees need 44 Nm, 1.09 × the RS04 rated torque and 0.36 × its peak: the knee is the joint to watch.
 
+Rev.B (`hau01b_mjcf.py`, `hau01b.xml`) is the athletic redesign at the same height: 7.4 heads, 478 mm shoulders, a 2:1
+knee linkage, a modular shell that clears 18 test poses (`clearance_hau01.py --rev b`). See
+`docs/engineering/hau01_revb.md`. `check_hau01.py --rev b` and `render_hau01.py --rev b` work on it.
+
