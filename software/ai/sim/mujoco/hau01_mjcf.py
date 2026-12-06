@@ -4,8 +4,9 @@ file is the single source of the dimensions, the mass budget and the assumed act
 from it.
 
 Dimensions: segment heights of a 1.74 m adult (Drillis and Contini ratios), shoulders widened for the A3 look.
-Shell: the A2 look (rounded white shell, navy joints, orange shoulders and knees, LED visor with a smile) as
-visual-only geoms; mass and contact stay on the simple geoms, hidden in group 3.
+Shell: the A1 look (white rounded blocks stacked straight, navy joints as wide as the limbs, orange shoulder caps,
+knee pads and ears, a helmet head with round cyan eyes and a smile) as visual-only geoms; mass and contact stay on
+the simple geoms, hidden in group 3.
 Actuators: never bought, taken from the RobStride datasheets (rated / peak torque, mass):
     RS04  40 / 120 Nm, 1.42 kg    hip roll, hip pitch, knee, waist yaw
     RS03  20 /  60 Nm, 0.88 kg    hip yaw, ankle roll, shoulder pitch and roll
@@ -15,6 +16,7 @@ The ankle pitch is two RS03 driving the foot through a parallel linkage, modelle
     python3 sim/mujoco/hau01_mjcf.py           # writes hau01.xml
     python3 sim/mujoco/hau01_mjcf.py --check   # exit 1 if hau01.xml is out of date
 """
+import math
 import re
 import sys
 from pathlib import Path
@@ -58,46 +60,68 @@ def g(kind, size, pos, mat, **kw):
     return f'<geom class="vis" type="{kind}" size="{size}"{at} material="{mat}"{extra}/>'
 
 
+MESHES = {}   # rounded-box meshes the shell uses, name -> vertex list
+
+
+def rb(half, pos, mat, n=3.0):
+    """A rounded box (superellipsoid |x/a|^n + |y/b|^n + |z/c|^n = 1) with half sizes `half` (m), as a mesh geom."""
+    a, b, c = half
+    name = f"rb_{round(a * 1000)}_{round(b * 1000)}_{round(c * 1000)}_{round(n * 10)}"
+    if name not in MESHES:
+        def p(t, e):
+            return math.copysign(abs(t) ** e, t)
+        pts = []
+        for i in range(1, 12):
+            v = -math.pi / 2 + math.pi * i / 12
+            for k in range(24):
+                u = 2 * math.pi * k / 24
+                pts.append((a * p(math.cos(v), 2 / n) * p(math.cos(u), 2 / n),
+                            b * p(math.cos(v), 2 / n) * p(math.sin(u), 2 / n), c * p(math.sin(v), 2 / n)))
+        pts += [(0, 0, -c), (0, 0, c)]
+        MESHES[name] = " ".join(f"{x:.4f} {y:.4f} {z:.4f}" for q in pts for x, y, z in [q])
+    return f'<geom class="vis" type="mesh" mesh="{name}" pos="{pos}" material="{mat}"/>'
+
+
 def shell(body, s):
-    """The A2 shell: visual geoms only (no mass, no contact), per link; s = +1 left, -1 right."""
-    smile = [(0.122, -0.03, 0.072), (0.127, -0.012, 0.064), (0.127, 0.012, 0.064), (0.122, 0.03, 0.072)]
+    """The A1 shell: rounded blocks stacked straight, navy joints as wide as the limbs, a rounded helmet head with
+    big round cyan eyes; visual geoms only (no mass, no contact), per link; s = +1 left, -1 right."""
+    smile = [(0.163, -0.021, 0.019), (0.166, -0.007, 0.008), (0.166, 0.007, 0.008), (0.163, 0.021, 0.019)]
+    ecg = [(0.127, y / 1000, 0.169 + z / 1000) for y, z in [(-45, 0), (-18, 0), (-8, 20), (8, -20), (18, 0), (45, 0)]]
+    eyes = [0.053, -0.053]
     shapes = {
-        "pelvis": [g("ellipsoid", "0.105 0.155 0.08", "0 0 0.03", "white")],
-        "torso_link": [g("ellipsoid", "0.1 0.13 0.035", "0 0 0.015", "navy"),
-                       g("ellipsoid", "0.108 0.14 0.14", "0 0 0.16", "white"),
-                       g("ellipsoid", "0.13 0.205 0.15", "0 0 0.3", "white"),
-                       g("box", "0.006 0.052 0.032", "0.122 0 0.26", "grey", euler="0 -12 0"),
-                       g("box", "0.004 0.043 0.023", "0.127 0 0.26", "visor", euler="0 -12 0"),
-                       g("box", "0.002 0.032 0.003", "0.131 0 0.26", "cyan", euler="0 -12 0"),
-                       g("box", "0.004 0.026 0.017", "0.098 0.12 0.37", "red", euler="0 -35 0"),
-                       g("sphere", "0.007", "0.103 0.12 0.37", "yellow")],
-        "neck_link": [g("cylinder", "0.05 0.04", "0 0 -0.01", "navy")],
-        "head_link": [g("ellipsoid", "0.125 0.13 0.122", "0 0 0.105", "white"),
-                      g("ellipsoid", "0.072 0.112 0.072", "0.062 0 0.105", "visor"),
-                      *[g("ellipsoid", "0.01 0.026 0.031", f"0.126 {y} 0.118", "cyan") for y in (0.045, -0.045)],
-                      *[g("ellipsoid", "0.006 0.011 0.014", f"0.133 {y} 0.114", "visor") for y in (0.045, -0.045)],
-                      *[g("capsule", "0.006", None, "cyan", fromto=" ".join(map(str, a + b)))
+        "pelvis": [rb((0.11, 0.17, 0.1), "0 0 0.026", "white")],
+        "torso_link": [rb((0.105, 0.165, 0.023), "0 0 0.029", "navy", n=4),
+                       rb((0.12, 0.16, 0.176), "0 0 0.212", "white"),
+                       g("box", "0.006 0.075 0.042", "0.12 0 0.169", "grey"),
+                       g("box", "0.004 0.06 0.03", "0.125 0 0.169", "visor"),
+                       *[g("capsule", "0.0025", None, "cyan", fromto=" ".join(map(str, a + b)))
+                         for a, b in zip(ecg, ecg[1:])],
+                       g("box", "0.004 0.035 0.023", "0.112 0.11 0.261", "red"),
+                       g("sphere", "0.01", "0.117 0.11 0.261", "yellow")],
+        "neck_link": [g("cylinder", "0.05 0.035", "0 0 -0.075", "navy")],
+        "head_link": [rb((0.15, 0.165, 0.15), "0 0 0.07", "white"),
+                      rb((0.02, 0.132, 0.093), "0.142 0 0.067", "visor", n=4),
+                      *[g("ellipsoid", "0.01 0.024 0.029", f"0.163 {y} 0.082", "cyan") for y in eyes],
+                      *[g("ellipsoid", "0.006 0.011 0.013", f"0.17 {y} 0.078", "visor") for y in eyes],
+                      *[g("sphere", "0.004", f"0.174 {y - 0.007:.3f} 0.09", "white") for y in eyes],
+                      *[g("capsule", "0.0045", None, "cyan", fromto=" ".join(map(str, a + b)))
                         for a, b in zip(smile, smile[1:])],
-                      g("ellipsoid", "0.03 0.016 0.045", "0 0.128 0.1", "navy"),
-                      g("ellipsoid", "0.03 0.016 0.045", "0 -0.128 0.1", "navy"),
-                      g("box", "0.006 0.004 0.02", "0 0.144 0.1", "cyan"),
-                      g("box", "0.006 0.004 0.02", "0 -0.144 0.1", "cyan")],
-        "hip_roll_link": [g("ellipsoid", "0.07 0.06 0.055", "0 0 -0.02", "navy")],
-        "thigh_link": [g("ellipsoid", "0.085 0.082 0.2", "0 0 -0.19", "white"),
-                       g("ellipsoid", "0.066 0.064 0.09", "0 0 -0.33", "white")],
-        "shank_link": [g("ellipsoid", "0.05 0.055 0.05", "0 0 0", "navy"),
-                       g("ellipsoid", "0.016 0.036 0.03", "0.052 0 0.004", "orange"),
-                       g("ellipsoid", "0.068 0.066 0.19", "0 0 -0.2", "white"),
-                       g("cylinder", "0.042 0.02", "0 0 -0.36", "navy")],
-        "foot_link": [g("ellipsoid", "0.14 0.066 0.048", "0.035 0 -0.03", "white"),
-                      g("box", "0.135 0.058 0.012", "0.03 0 -0.063", "navy")],
-        "shoulder_pitch_link": [g("ellipsoid", "0.088 0.088 0.078", f"0 {0.015 * s:.3f} 0", "orange"),
-                                g("ellipsoid", "0.082 0.082 0.072", f"0 {0.025 * s:.3f} 0.016", "white")],
-        "upper_arm_link": [g("ellipsoid", "0.054 0.054 0.13", "0 0 -0.17", "white")],
-        "forearm_link": [g("sphere", "0.044", "0 0 0", "navy"),
-                         g("ellipsoid", "0.05 0.05 0.11", "0 0 -0.12", "white"),
-                         g("cylinder", "0.036 0.016", "0 0 -0.245", "navy"),
-                         g("ellipsoid", "0.042 0.046 0.07", "0 0 -0.315", "white")],
+                      g("ellipsoid", "0.03 0.016 0.033", "0 0.173 0.07", "orange"),
+                      g("ellipsoid", "0.03 0.016 0.033", "0 -0.173 0.07", "orange"),
+                      g("box", "0.05 0.04 0.007", "0 0 0.215", "navy")],
+        "hip_roll_link": [rb((0.075, 0.088, 0.045), "0 0 -0.02", "navy", n=4)],
+        "thigh_link": [rb((0.08, 0.085, 0.165), "0 0 -0.215", "white")],
+        "shank_link": [rb((0.07, 0.08, 0.04), "0 0 0", "navy", n=4),
+                       rb((0.012, 0.03, 0.022), "0.072 0 0", "orange", n=4),
+                       rb((0.072, 0.075, 0.17), "0 0 -0.215", "white")],
+        "foot_link": [rb((0.135, 0.08, 0.045), "0.035 0 -0.016", "white"),
+                      g("box", "0.14 0.082 0.013", "0.03 0 -0.062", "navy")],
+        "shoulder_pitch_link": [g("sphere", "0.07", "0 0 0", "navy"),
+                                g("ellipsoid", "0.045 0.022 0.046", f"0 {0.066 * s:.3f} 0", "orange")],
+        "upper_arm_link": [rb((0.055, 0.055, 0.121), "0 0 -0.161", "white")],
+        "forearm_link": [rb((0.052, 0.052, 0.035), "0 0 0", "navy", n=4),
+                         rb((0.05, 0.05, 0.085), "0 0 -0.119", "white"),
+                         g("ellipsoid", "0.045 0.055 0.066", "0 0 -0.254", "white")],
     }
     return "".join(shapes.get(body, []))
 
@@ -118,7 +142,7 @@ MATERIALS = """
 
 
 def dress(xml):
-    """Collision/mass geoms go to group 3 (hidden); each body gets its A3 shell after its joint."""
+    """Collision/mass geoms go to group 3 (hidden); each body gets its A1 shell after its joint."""
     xml = re.sub(r'(<geom [^>]*?mass="[^"]+"[^>]*?)\s+rgba="[0-9. ]+"/>', r'\1 class="col"/>', xml)
 
     def add(m):
@@ -126,7 +150,9 @@ def dress(xml):
         side = -1 if name.startswith("r_") else 1
         base = name[2:] if name[:2] in ("l_", "r_") else name
         return m.group(0) + shell(base, side)
-    return re.sub(r'<body name="(\w+)"[^>]*>(?:<joint [^>]*/>|<freejoint [^>]*/>)?', add, xml)
+    xml = re.sub(r'<body name="(\w+)"[^>]*>(?:<joint [^>]*/>|<freejoint [^>]*/>)?', add, xml)
+    meshes = "".join(f'\n    <mesh name="{k}" vertex="{v}"/>' for k, v in sorted(MESHES.items()))
+    return xml.replace("\n  </asset>", meshes + "\n  </asset>", 1)
 
 
 def joint(name, axis, lo, hi, side):
