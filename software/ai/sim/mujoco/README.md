@@ -78,3 +78,7 @@ Rev.B (`hou01b_mjcf.py`, `hou01b.xml`) is the athletic redesign at the same heig
 knee linkage, a modular shell that clears 18 test poses (`clearance_hou01.py --rev b`). See
 `docs/engineering/hou01_revb.md`. `check_hou01.py --rev b` and `render_hou01.py --rev b` work on it.
 
+`statics_hou01.py` gives the joint loads of a one-foot stance (CoM over the stance foot) with an optional sideways
+acceleration; `clearance_hou01.py --sweep --random N` sweeps each joint alone and samples random poses. Their Rev.B
+results and the Rev.C plan are in `docs/engineering/hou01_revc_proposal.md`.
+
